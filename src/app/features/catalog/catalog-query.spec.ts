@@ -16,4 +16,15 @@ describe('Búsqueda de catálogo', () => {
   ])('busca %s por nombre o descripción', (query, ids) => {
     expect(searchCatalog(products, query as string).map((row) => row.id)).toEqual(ids);
   });
+
+  it.each([
+    ['  soporte    OFICINA  ', ['sensor']],
+    ['diseno regalo', ['sensor']],
+    ['UTIL', ['sensor']],
+    ['mesa hogar', ['mesa']],
+    ['soporte hogar', []],
+    ['   ', ['sensor', 'mesa']]
+  ])('normaliza y combina todas las palabras de %s', (query, ids) => {
+    expect(searchCatalog(products, query as string).map((row) => row.id)).toEqual(ids);
+  });
 });

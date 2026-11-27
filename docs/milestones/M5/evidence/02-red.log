@@ -1,0 +1,79 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-query.spec.ts
+
+> Building...
+√ Building...
+Initial chunk files                        | Names                                   |  Raw size
+styles.css                                 | styles                                  |  14.11 kB | 
+chunk-RSTWSNOR.js                          | -                                       |   4.75 kB | 
+spec-app-features-catalog-catalog-query.js | spec-app-features-catalog-catalog-query |   2.68 kB | 
+init-testbed.js                            | init-testbed                            |   1.21 kB | 
+vitest-mock-patch.js                       | vitest-mock-patch                       | 704 bytes | 
+
+                                           | Initial total                           |  23.46 kB
+
+Application bundle generation complete. [4.166 seconds] - 2026-11-27T03:57:07.460Z
+
+
+ RUN  v4.1.0 <repo>
+
+ ❯ |printlab| src/app/features/catalog/catalog-query.spec.ts (10 tests | 4 failed) 13ms
+     × normaliza y combina todas las palabras de   soporte    OFICINA   6ms
+     × normaliza y combina todas las palabras de diseno regalo 1ms
+     × normaliza y combina todas las palabras de UTIL 1ms
+     × normaliza y combina todas las palabras de mesa hogar 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-query.spec.ts > Búsqueda de catálogo > normaliza y combina todas las palabras de   soporte    OFICINA  
+ FAIL  |printlab| src/app/features/catalog/catalog-query.spec.ts > Búsqueda de catálogo > normaliza y combina todas las palabras de diseno regalo
+ FAIL  |printlab| src/app/features/catalog/catalog-query.spec.ts > Búsqueda de catálogo > normaliza y combina todas las palabras de UTIL
+AssertionError: expected [] to deeply equal [ 'sensor' ]
+
+- Expected
++ Received
+
+- [
+-   "sensor",
+- ]
++ []
+
+ ❯ src/app/features/catalog/catalog-query.spec.ts:28:75
+     26|     ['   ', ['sensor', 'mesa']]
+     27|   ])('normaliza y combina todas las palabras de %s', (query, ids) => {
+     28|     expect(searchCatalog(products, query as string).map((row) => row.i…
+       |                                                                           ^
+     29|   });
+     30| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-query.spec.ts > Búsqueda de catálogo > normaliza y combina todas las palabras de mesa hogar
+AssertionError: expected [] to deeply equal [ 'mesa' ]
+
+- Expected
++ Received
+
+- [
+-   "mesa",
+- ]
++ []
+
+ ❯ src/app/features/catalog/catalog-query.spec.ts:28:75
+     26|     ['   ', ['sensor', 'mesa']]
+     27|   ])('normaliza y combina todas las palabras de %s', (query, ids) => {
+     28|     expect(searchCatalog(products, query as string).map((row) => row.i…
+       |                                                                           ^
+     29|   });
+     30| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  21:57:07
+   Duration  2.46s (transform 62ms, setup 556ms, import 19ms, tests 13ms, environment 1.65s)
+
+
