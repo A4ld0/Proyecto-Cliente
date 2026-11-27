@@ -1,0 +1,30 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-query.spec.ts
+
+> Building...
+√ Building...
+Application bundle generation failed. [3.848 seconds] - 2026-11-27T03:55:51.598Z
+
+X [ERROR] TS2307: Cannot find module './catalog-query.util' or its corresponding type declarations. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-query.spec.ts:3:30:
+      3 │ import { searchCatalog } from './catalog-query.util';
+        ╵                               ~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'row' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-query.spec.ts:17:57:
+      17 │ ...log(products, query as string).map((row) => row.id)).toEqual(ids);
+         ╵                                        ~~~
+
+
+X [ERROR] Could not resolve "./catalog-query.util"
+
+    src/app/features/catalog/catalog-query.spec.ts:2:30:
+      2 │ import { searchCatalog } from './catalog-query.util';
+        ╵                               ~~~~~~~~~~~~~~~~~~~~~~
+
+
+
