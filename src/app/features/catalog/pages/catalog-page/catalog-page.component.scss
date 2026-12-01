@@ -106,8 +106,9 @@
 }
 
 .clear-button,
-.clear-price-button,
-.empty-catalog button {
+.filter-action,
+.empty-catalog button,
+.pagination button {
   background: rgba(204, 243, 1, 0.12);
   border: 1px solid rgba(204, 243, 1, 0.28);
   border-radius: 8px;
@@ -117,7 +118,8 @@
   padding: 0.55rem 0.8rem;
 }
 
-.clear-price-button {
+.filter-action {
+  text-align: start;
   width: 100%;
 }
 
@@ -132,20 +134,12 @@
   font-weight: 800;
 }
 
-.filter-field select,
-.filter-field input[type='number'],
-.filter-field input[type='search'] {
-  accent-color: #ccf301;
+.filter-field :is(select, input) {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 8px;
   color: #ffffff;
   min-height: 44px;
-}
-
-.filter-field select,
-.filter-field input[type='number'],
-.filter-field input[type='search'] {
   min-width: 0;
   padding: 0.7rem 0.85rem;
 }
@@ -158,22 +152,6 @@
   padding: 0;
 }
 
-.catalog-suggestions button {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 8px;
-  color: #ffffff;
-  min-height: 38px;
-  padding: 0.5rem 0.8rem;
-  text-align: left;
-  width: 100%;
-}
-
-.catalog-suggestions button:hover,
-.catalog-suggestions button:focus-visible {
-  border-color: #ccf301;
-}
-
 .pagination {
   align-items: center;
   display: flex;
@@ -184,11 +162,6 @@
 }
 
 .pagination button {
-  background: rgba(204, 243, 1, 0.12);
-  border: 1px solid rgba(204, 243, 1, 0.28);
-  border-radius: 8px;
-  color: #eaff67;
-  font-weight: 800;
   min-height: 44px;
   padding: 0.6rem 1rem;
 }

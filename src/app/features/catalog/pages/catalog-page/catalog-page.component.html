@@ -44,7 +44,7 @@
         <ul class="catalog-suggestions" aria-label="Sugerencias de búsqueda">
           @for (suggestion of searchSuggestions(); track suggestion) {
             <li>
-              <button type="button" (click)="selectSuggestion(suggestion); catalogSearch.focus()">
+              <button type="button" class="filter-action" (click)="selectSuggestion(suggestion); catalogSearch.focus()">
                 {{ suggestion }}
               </button>
             </li>
@@ -122,7 +122,7 @@
       </label>
 
       @if (isPriceFilterEnabled()) {
-        <button type="button" class="clear-price-button" (click)="clearPriceFilter()">
+        <button type="button" class="filter-action" (click)="clearPriceFilter()">
           Quitar filtro de precio
         </button>
       }
