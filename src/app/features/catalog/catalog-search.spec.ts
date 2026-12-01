@@ -10,6 +10,7 @@ const products: CatalogProduct[] = Array.from({ length: 10 }, (_, index) => ({
   id: `row-${index + 1}`,
   name: `Soporte ${index + 1}`,
   description: 'Útil para oficina',
+  category: index === 8 ? 'Especiales' : 'Hogar',
   price_from: (index + 1) * 10,
   materials: [index === 8 ? 'Resina' : 'PLA'],
   colors: [index === 9 ? 'Blanco' : 'Negro']
@@ -160,5 +161,67 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(element.querySelector<HTMLInputElement>('input[type="search"]')!.value).toBe('');
     expect(element.querySelector<HTMLSelectElement>('#catalog-order')!.value).toBe('original');
     expect(element.querySelector('.clear-button')).toBeNull();
+  });
+
+  it('combina categoría y rango inclusivo de precios y reinicia la página', async () => {
+    const { page } = await open();
+    expect(page.categoryOptions()).toEqual(['Todas', 'Especiales', 'Hogar']);
+    page.goToPage(2);
+    page.updateCategory('Hogar');
+    expect(page.currentPage()).toBe(1);
+    expect(page.activeFilterCount()).toBe(1);
+    page.updateSearch('util oficina');
+    page.updateSort('price-desc');
+    page.updateMaxPrice('70');
+    page.updateMinPrice('30');
+    expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-7', 'row-6', 'row-5', 'row-4', 'row-3']);
+    page.updateCategory('Especiales');
+    expect(page.resultPage().total).toBe(0);
+    page.clearFilters();
+    expect(page.selectedCategory()).toBe('Todas');
+    expect(page.minPrice()).toBe(0);
+    expect(page.activeFilterCount()).toBe(0);
+    expect(page.resultPage().total).toBe(10);
+  });
+
+  it.each([['-10', 0], ['abc', 0], ['Infinity', 0], ['20', 20], ['200', 100]])(
+    'limita el precio mínimo %s a %s', async (input, expected) => {
+      const { page } = await open();
+      page.updateMaxPrice('100');
+      page.goToPage(2);
+      page.updateMinPrice(input as string);
+      expect(page.minPrice()).toBe(expected);
+      expect(page.currentPage()).toBe(1);
+    }
+  );
+
+  it('ajusta el mínimo cuando baja el máximo y restablece ambos límites', async () => {
+    const { page } = await open();
+    page.updateMinPrice('80');
+    page.updateMaxPrice('40');
+    expect(page.minPrice()).toBe(40);
+    expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-4']);
+    page.clearPriceFilter();
+    expect(page.minPrice()).toBe(0);
+    expect(page.maxPrice()).toBe(300);
+    expect(page.filteredProducts()).toHaveLength(10);
+  });
+
+  it('conecta los controles etiquetados de categoría y precio mínimo', async () => {
+    const { fixture } = await open();
+    const element: HTMLElement = fixture.nativeElement;
+    const category = element.querySelector<HTMLSelectElement>('#catalog-category');
+    expect(category).not.toBeNull();
+    expect(category!.labels![0].textContent).toContain('Categoría');
+    category!.value = 'Especiales';
+    category!.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.product-card')).toHaveLength(1);
+    const min = element.querySelector<HTMLInputElement>('#catalog-min-price')!;
+    expect(min.labels![0].textContent).toContain('Precio mínimo');
+    min.value = '100';
+    min.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.product-card')).toHaveLength(0);
   });
 });
