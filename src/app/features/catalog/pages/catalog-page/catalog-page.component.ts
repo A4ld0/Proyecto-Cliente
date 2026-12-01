@@ -266,6 +266,8 @@ export class CatalogPageComponent implements OnDestroy {
   }
 
   clearFilters(): void {
+    this.searchQuery.set('');
+    this.sortOrder.set('original');
     this.selectedMaterial.set('Todos');
     this.selectedColor.set('Todos');
     this.clearPriceFilter();
