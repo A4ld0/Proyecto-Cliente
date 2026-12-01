@@ -50,9 +50,10 @@ parte de ese `main` en `docs/m1-m3-testing-plan`.
 
 ## Supabase de pruebas
 
-Se preparará una instancia local con usuarios y registros ficticios para probar la API,
-persistencia, permisos por rol y RPC. Esta instancia permitirá repetir y limpiar los datos de
-forma controlada. Los mocks actuales seguirán cubriendo los errores HTTP y los flujos del frontend.
+La instancia local reproduce el contrato de cinco tablas que usa Angular y permite
+repetir las pruebas con usuarios ficticios. El [reporte M4](milestones/M4/integration-report.md)
+registra la ejecución local de Auth, API, persistencia, permisos, RPC y Storage.
+Falta cotejar las migraciones con la exportación completa de PrintLab.
 
 ## Cierre
 

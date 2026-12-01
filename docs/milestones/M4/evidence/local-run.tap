@@ -1,0 +1,200 @@
+TAP version 13
+# Subtest: Auth y perfiles
+    # Subtest: M4-01 registra una cuenta y crea su perfil CLIENT con el nombre
+    ok 1 - M4-01 registra una cuenta y crea su perfil CLIENT con el nombre
+      ---
+      duration_ms: 136.8579
+      type: 'test'
+      ...
+    # Subtest: M4-02 valida la sesión iniciada ante Auth
+    ok 2 - M4-02 valida la sesión iniciada ante Auth
+      ---
+      duration_ms: 12.6779
+      type: 'test'
+      ...
+    # Subtest: M4-03 rechaza una contraseña incorrecta
+    ok 3 - M4-03 rechaza una contraseña incorrecta
+      ---
+      duration_ms: 62.5116
+      type: 'test'
+      ...
+    # Subtest: M4-04 renueva una sesión mediante el token de actualización
+    ok 4 - M4-04 renueva una sesión mediante el token de actualización
+      ---
+      duration_ms: 92.9992
+      type: 'test'
+      ...
+    # Subtest: M4-05 permite que el dueño actualice su teléfono
+    ok 5 - M4-05 permite que el dueño actualice su teléfono
+      ---
+      duration_ms: 28.7605
+      type: 'test'
+      ...
+    1..5
+ok 1 - Auth y perfiles
+  ---
+  duration_ms: 1100.52
+  type: 'suite'
+  ...
+# Subtest: API, persistencia y permisos
+    # Subtest: M4-06 expone el producto activo del seed al visitante
+    ok 1 - M4-06 expone el producto activo del seed al visitante
+      ---
+      duration_ms: 9.3661
+      type: 'test'
+      ...
+    # Subtest: M4-07 permite a administración consultar productos ocultos
+    ok 2 - M4-07 permite a administración consultar productos ocultos
+      ---
+      duration_ms: 37.0679
+      type: 'test'
+      ...
+    # Subtest: M4-08 conserva una solicitud en una sesión independiente
+    ok 3 - M4-08 conserva una solicitud en una sesión independiente
+      ---
+      duration_ms: 122.541
+      type: 'test'
+      ...
+    # Subtest: M4-09 guarda una edición y permite eliminar una solicitud pendiente propia
+    ok 4 - M4-09 guarda una edición y permite eliminar una solicitud pendiente propia
+      ---
+      duration_ms: 31.4569
+      type: 'test'
+      ...
+    # Subtest: M4-10 permite a administración ver una solicitud que otro cliente no puede consultar
+    ok 5 - M4-10 permite a administración ver una solicitud que otro cliente no puede consultar
+      ---
+      duration_ms: 30.6305
+      type: 'test'
+      ...
+    # Subtest: M4-11 impide crear una solicitud a nombre de otro cliente
+    ok 6 - M4-11 impide crear una solicitud a nombre de otro cliente
+      ---
+      duration_ms: 6.5347
+      type: 'test'
+      ...
+    # Subtest: M4-12 limita cada perfil a su titular y administración
+    ok 7 - M4-12 limita cada perfil a su titular y administración
+      ---
+      duration_ms: 11.3783
+      type: 'test'
+      ...
+    # Subtest: M4-13 impide a un cliente cambiar su rol
+    ok 8 - M4-13 impide a un cliente cambiar su rol
+      ---
+      duration_ms: 10.4156
+      type: 'test'
+      ...
+    # Subtest: M4-14 el perfil inactivo puede identificarse y queda excluido de solicitudes
+    ok 9 - M4-14 el perfil inactivo puede identificarse y queda excluido de solicitudes
+      ---
+      duration_ms: 55.0482
+      type: 'test'
+      ...
+    # Subtest: M4-15 el cliente puede cancelar una solicitud que ya revisó administración
+    ok 10 - M4-15 el cliente puede cancelar una solicitud que ya revisó administración
+      ---
+      duration_ms: 38.0879
+      type: 'test'
+      ...
+    1..10
+ok 2 - API, persistencia y permisos
+  ---
+  duration_ms: 353.4722
+  type: 'suite'
+  ...
+# Subtest: Cotizaciones y pedidos
+    # Subtest: M4-16 conserva la cotización enviada y permite leerla al titular
+    ok 1 - M4-16 conserva la cotización enviada y permite leerla al titular
+      ---
+      duration_ms: 33.6834
+      type: 'test'
+      ...
+    # Subtest: M4-17 rechaza un precio total de cero
+    ok 2 - M4-17 rechaza un precio total de cero
+      ---
+      duration_ms: 15.0581
+      type: 'test'
+      ...
+    # Subtest: M4-18 rechaza un plazo de cero y admite un plazo sin informar
+    ok 3 - M4-18 rechaza un plazo de cero y admite un plazo sin informar
+      ---
+      duration_ms: 20.6916
+      type: 'test'
+      ...
+    # Subtest: M4-19 aceptar una cotización cierra la solicitud y crea un pedido propio
+    ok 4 - M4-19 aceptar una cotización cierra la solicitud y crea un pedido propio
+      ---
+      duration_ms: 48.2725
+      type: 'test'
+      ...
+    # Subtest: M4-20 dos aceptaciones simultáneas crean exactamente un pedido
+    ok 5 - M4-20 dos aceptaciones simultáneas crean exactamente un pedido
+      ---
+      duration_ms: 54.08
+      type: 'test'
+      ...
+    # Subtest: M4-21 rechazar una cotización cambia su estado sin crear pedido
+    ok 6 - M4-21 rechazar una cotización cambia su estado sin crear pedido
+      ---
+      duration_ms: 45.1848
+      type: 'test'
+      ...
+    # Subtest: M4-22 otro cliente no puede modificar la decisión de una cotización
+    ok 7 - M4-22 otro cliente no puede modificar la decisión de una cotización
+      ---
+      duration_ms: 34.1443
+      type: 'test'
+      ...
+    1..7
+ok 3 - Cotizaciones y pedidos
+  ---
+  duration_ms: 251.8029
+  type: 'suite'
+  ...
+# Subtest: Archivos en Storage
+    # Subtest: M4-23 persiste el adjunto y documenta su descarga pública en el modelo local
+    ok 1 - M4-23 persiste el adjunto y documenta su descarga pública en el modelo local
+      ---
+      duration_ms: 197.4788
+      type: 'test'
+      ...
+    # Subtest: M4-24 rechaza la carga de un adjunto de otro cliente
+    ok 2 - M4-24 rechaza la carga de un adjunto de otro cliente
+      ---
+      duration_ms: 45.6974
+      type: 'test'
+      ...
+    # Subtest: M4-25 rechaza el tipo MIME PDF para una solicitud
+    ok 3 - M4-25 rechaza el tipo MIME PDF para una solicitud
+      ---
+      duration_ms: 18.1405
+      type: 'test'
+      ...
+    # Subtest: M4-26 permite repetir la carga del avatar en la ruta propia de Angular
+    ok 4 - M4-26 permite repetir la carga del avatar en la ruta propia de Angular
+      ---
+      duration_ms: 95.1567
+      type: 'test'
+      ...
+    # Subtest: M4-27 la carga de imágenes de catálogo requiere administración
+    ok 5 - M4-27 la carga de imágenes de catálogo requiere administración
+      ---
+      duration_ms: 49.8662
+      type: 'test'
+      ...
+    1..5
+ok 4 - Archivos en Storage
+  ---
+  duration_ms: 406.7893
+  type: 'suite'
+  ...
+1..4
+# tests 27
+# suites 4
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4485.2841

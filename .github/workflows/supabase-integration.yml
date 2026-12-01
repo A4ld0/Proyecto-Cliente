@@ -1,0 +1,48 @@
+name: Supabase integration
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  supabase-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Start the local Supabase stack
+        shell: bash
+        run: |
+          if npm run db:start > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            exit 0
+          fi
+          grep -E '(^ERROR:|^Applying migration|^Seeding data|^failed to)' "$RUNNER_TEMP/supabase-start.log" |
+            grep -Evi 'password|secret|token|key|postgresql://' || true
+          exit 1
+      - name: Recreate the local schema and seed
+        run: npm run db:reset
+      - name: Test Auth, REST, PostgreSQL and Storage
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p tmp
+          npm run test:integration | tee tmp/supabase-integration.tap
+      - name: Save the integration results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: supabase-integration-results
+          path: tmp/supabase-integration.tap
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Stop the local Supabase stack
+        if: always()
+        run: if test -x node_modules/.bin/supabase; then npm run db:stop; fi
