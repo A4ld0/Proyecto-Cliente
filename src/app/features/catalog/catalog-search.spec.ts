@@ -75,4 +75,54 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.currentPage()).toBe(1);
     expect(page.resultPage().page).toBe(1);
   });
+
+  it('ofrece controles etiquetados que buscan, ordenan y recorren las páginas', async () => {
+    const { fixture } = await open();
+    const element: HTMLElement = fixture.nativeElement;
+    const search = element.querySelector<HTMLInputElement>('input[type="search"]');
+    expect(search).not.toBeNull();
+    expect(search!.labels![0].textContent).toContain('Buscar productos');
+    search!.value = '  OFICINA  ';
+    search!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const order = element.querySelector<HTMLSelectElement>('#catalog-order')!;
+    expect(order.labels![0].textContent).toContain('Ordenar por');
+    order.value = 'price-desc';
+    order.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.product-card')).toHaveLength(6);
+    expect(element.querySelector('.product-card h2')!.textContent).toContain('Soporte 10');
+
+    const nav = element.querySelector('nav[aria-label="Paginación del catálogo"]')!;
+    const previous = nav.querySelector<HTMLButtonElement>('[aria-label="Página anterior"]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[aria-label="Página siguiente"]')!;
+    expect(previous.disabled).toBe(true);
+    expect(next.disabled).toBe(false);
+    expect(nav.textContent).toContain('Página 1 de 2');
+    next.click();
+    fixture.detectChanges();
+    expect(nav.textContent).toContain('Página 2 de 2');
+    expect(element.querySelectorAll('.product-card')).toHaveLength(4);
+    expect(element.querySelector('.product-card h2')!.textContent).toContain('Soporte 4');
+    expect(previous.disabled).toBe(false);
+    expect(next.disabled).toBe(true);
+    previous.click();
+    fixture.detectChanges();
+    expect(nav.textContent).toContain('Página 1 de 2');
+  });
+
+  it('anuncia el contador y muestra el estado vacío al buscar un texto ausente', async () => {
+    const { fixture } = await open();
+    const element: HTMLElement = fixture.nativeElement;
+    const search = element.querySelector<HTMLInputElement>('input[type="search"]');
+    expect(search).not.toBeNull();
+    search!.value = 'texto sin coincidencias';
+    search!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(element.querySelector('.results-bar [aria-live="polite"]')!.textContent).toContain('0 resultados');
+    expect(element.querySelectorAll('.product-card')).toHaveLength(0);
+    expect(element.querySelector('.empty-catalog')!.textContent).toContain('No hay productos con esos filtros');
+    expect(element.querySelector('nav[aria-label="Paginación del catálogo"]')).toBeNull();
+  });
 });

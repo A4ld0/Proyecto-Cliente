@@ -1,0 +1,57 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-search.spec.ts
+
+> Building...
+√ Building...
+Initial chunk files                         | Names                                    |  Raw size
+spec-app-features-catalog-catalog-search.js | spec-app-features-catalog-catalog-search | 101.11 kB | 
+styles.css                                  | styles                                   |  14.11 kB | 
+chunk-RSTWSNOR.js                           | -                                        |   4.75 kB | 
+init-testbed.js                             | init-testbed                             |   1.21 kB | 
+vitest-mock-patch.js                        | vitest-mock-patch                        | 704 bytes | 
+
+                                            | Initial total                            | 121.89 kB
+
+Application bundle generation complete. [7.258 seconds] - 2026-12-01T02:12:11.291Z
+
+
+ RUN  v4.1.0 <repo>
+
+ ❯ |printlab| src/app/features/catalog/catalog-search.spec.ts (11 tests | 2 failed) 433ms
+     × ofrece controles etiquetados que buscan, ordenan y recorren las páginas 20ms
+     × anuncia el contador y muestra el estado vacío al buscar un texto ausente 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > ofrece controles etiquetados que buscan, ordenan y recorren las páginas
+AssertionError: expected null not to be null
+ ❯ src/app/features/catalog/catalog-search.spec.ts:83:24
+     81|     const element: HTMLElement = fixture.nativeElement;
+     82|     const search = element.querySelector<HTMLInputElement>('input[type…
+     83|     expect(search).not.toBeNull();
+       |                        ^
+     84|     expect(search!.labels![0].textContent).toContain('Buscar productos…
+     85|     search!.value = '  OFICINA  ';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > anuncia el contador y muestra el estado vacío al buscar un texto ausente
+AssertionError: expected null not to be null
+ ❯ src/app/features/catalog/catalog-search.spec.ts:119:24
+    117|     const element: HTMLElement = fixture.nativeElement;
+    118|     const search = element.querySelector<HTMLInputElement>('input[type…
+    119|     expect(search).not.toBeNull();
+       |                        ^
+    120|     search!.value = 'texto sin coincidencias';
+    121|     search!.dispatchEvent(new Event('input'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  20:12:12
+   Duration  2.73s (transform 305ms, setup 541ms, import 299ms, tests 433ms, environment 1.25s)
+
+
