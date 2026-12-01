@@ -125,4 +125,40 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(element.querySelector('.empty-catalog')!.textContent).toContain('No hay productos con esos filtros');
     expect(element.querySelector('nav[aria-label="Paginación del catálogo"]')).toBeNull();
   });
+
+  it('restablece búsqueda, orden, página y todos los filtros', async () => {
+    const { page } = await open();
+    page.updateSearch('soporte');
+    page.updateSort('price-desc');
+    page.updateMaterial('PLA');
+    page.updateColor('Negro');
+    page.updateMaxPrice('100');
+    page.goToPage(2);
+    expect(page.resultPage().page).toBe(2);
+    page.clearFilters();
+    expect(page.searchQuery()).toBe('');
+    expect(page.sortOrder()).toBe('original');
+    expect(page.selectedMaterial()).toBe('Todos');
+    expect(page.selectedColor()).toBe('Todos');
+    expect(page.isPriceFilterEnabled()).toBe(false);
+    expect(page.maxPrice()).toBe(300);
+    expect(page.currentPage()).toBe(1);
+    expect(page.activeFilterCount()).toBe(0);
+    expect(page.resultPage()).toMatchObject({ page: 1, pageCount: 2, total: 10 });
+    expect(page.resultPage().items[0].id).toBe('row-1');
+  });
+
+  it('recupera los productos y limpia los controles desde el estado vacío', async () => {
+    const { fixture, page } = await open();
+    page.updateSort('name');
+    page.updateSearch('inexistente');
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector<HTMLButtonElement>('.empty-catalog button')!.click();
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.product-card')).toHaveLength(6);
+    expect(element.querySelector<HTMLInputElement>('input[type="search"]')!.value).toBe('');
+    expect(element.querySelector<HTMLSelectElement>('#catalog-order')!.value).toBe('original');
+    expect(element.querySelector('.clear-button')).toBeNull();
+  });
 });
