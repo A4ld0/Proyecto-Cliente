@@ -20,3 +20,16 @@ export function sortCatalog(products: readonly CatalogProduct[], order: CatalogO
     default: return result;
   }
 }
+
+export function paginateCatalog(products: readonly CatalogProduct[], requestedPage: number) {
+  const pageSize = 6;
+  const pageCount = Math.max(1, Math.ceil(products.length / pageSize));
+  const requested = Number.isFinite(requestedPage) ? Math.trunc(requestedPage) : 1;
+  const page = Math.min(pageCount, Math.max(1, requested));
+  return {
+    items: products.slice((page - 1) * pageSize, page * pageSize),
+    page,
+    pageCount,
+    total: products.length
+  };
+}

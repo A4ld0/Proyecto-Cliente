@@ -1,0 +1,27 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-query.spec.ts
+
+> Building...
+√ Building...
+Initial chunk files                        | Names                                   |  Raw size
+styles.css                                 | styles                                  |  14.11 kB | 
+spec-app-features-catalog-catalog-query.js | spec-app-features-catalog-catalog-query |   6.15 kB | 
+chunk-RSTWSNOR.js                          | -                                       |   4.75 kB | 
+init-testbed.js                            | init-testbed                            |   1.21 kB | 
+vitest-mock-patch.js                       | vitest-mock-patch                       | 704 bytes | 
+
+                                           | Initial total                           |  26.93 kB
+
+Application bundle generation complete. [6.757 seconds] - 2026-12-01T02:08:19.674Z
+
+
+ RUN  v4.1.0 <repo>
+
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  20:08:20
+   Duration  2.03s (transform 147ms, setup 523ms, import 48ms, tests 22ms, environment 1.23s)
+
+
