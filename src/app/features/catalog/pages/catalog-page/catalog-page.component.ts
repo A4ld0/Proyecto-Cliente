@@ -236,11 +236,7 @@ export class CatalogPageComponent implements OnDestroy {
   }
 
   goToPage(page: number): void {
-    this.currentPage.set(this.resultPageFor(page));
-  }
-
-  private resultPageFor(page: number): number {
-    return paginateCatalog(this.filteredProducts(), page).page;
+    this.currentPage.set(paginateCatalog(this.filteredProducts(), page).page);
   }
 
   updateMaterial(material: string): void {
