@@ -61,4 +61,55 @@ export class CatalogPage {
     await expect(this.cart.locator('.cart-badge')).toHaveText('0');
     await expect(this.cart.getByText('Tu carrito esta vacio. Agrega productos para solicitar una cotizacion.', { exact: true })).toBeVisible();
   }
+
+  async search(query: string) {
+    await this.page.getByLabel('Buscar productos', { exact: true }).fill(query);
+  }
+
+  async sort(order: string) {
+    await this.page.getByRole('combobox', { name: 'Ordenar por', exact: true }).selectOption(order);
+  }
+
+  async nextPage() {
+    await this.page.getByRole('button', { name: 'Página siguiente', exact: true }).click();
+  }
+
+  async filterCategoryAndPrice(category: string, min: number, max: number) {
+    await this.page.getByRole('combobox', { name: 'Categoría', exact: true }).selectOption(category);
+    await this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true }).fill(String(min));
+    await this.setMaxPrice(max);
+  }
+
+  async clearFilters() {
+    await this.page.getByRole('button', { name: 'Limpiar', exact: true }).click();
+  }
+
+  async expectResults(total: number, visible: number, current: number, pages: number) {
+    await expect(this.page.locator('.results-bar p')).toHaveText(`${total} resultados disponibles`);
+    await expect(this.page.locator('.product-card')).toHaveCount(visible);
+    const nav = this.page.getByRole('navigation', { name: 'Paginación del catálogo', exact: true });
+    await expect(nav).toContainText(`Página ${current} de ${pages}`);
+    await expect(nav.getByRole('button', { name: 'Página anterior', exact: true })).toHaveJSProperty('disabled', current === 1);
+    await expect(nav.getByRole('button', { name: 'Página siguiente', exact: true })).toHaveJSProperty('disabled', current === pages);
+  }
+
+  async expectFirst(name: string) {
+    await expect(this.page.locator('.product-card h2').first()).toHaveText(name);
+  }
+
+  async expectSuggestions(names: string[]) {
+    await expect(this.page.locator('#catalog-suggestions option')).toHaveCount(names.length);
+    const values = await this.page.locator('#catalog-suggestions option').evaluateAll(
+      (options) => options.map((option) => (option as HTMLOptionElement).value)
+    );
+    expect(values).toEqual(names);
+  }
+
+  async expectDefaultFilters() {
+    await expect(this.page.getByLabel('Buscar productos', { exact: true })).toHaveValue('');
+    await expect(this.page.getByRole('combobox', { name: 'Ordenar por', exact: true })).toHaveValue('original');
+    await expect(this.page.getByRole('combobox', { name: 'Categoría', exact: true })).toHaveValue('Todas');
+    await expect(this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true })).toHaveValue('0');
+    await expect(this.page.getByRole('button', { name: 'Limpiar', exact: true })).toHaveCount(0);
+  }
 }

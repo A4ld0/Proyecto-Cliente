@@ -57,6 +57,7 @@ export async function mockSupabase(page: Page) {
   const requests: PrintRequest[] = [];
   const quotes: Quote[] = [];
   const orders: Order[] = [];
+  let catalogProducts: CatalogProduct[] = [product];
   const users = Object.values(accounts);
   const supabase = new URL(environment.supabase.url);
 
@@ -83,7 +84,7 @@ export async function mockSupabase(page: Page) {
     }
 
     if (method === 'GET' && url.pathname === '/rest/v1/catalog_products') {
-      return reply([product]);
+      return reply(catalogProducts);
     }
 
     const auth = await incoming.headerValue('authorization');
@@ -181,6 +182,15 @@ export async function mockSupabase(page: Page) {
   }
 
   return {
+    seedCatalog(count: number) {
+      catalogProducts = Array.from({ length: count }, (_, index) => ({
+        ...product,
+        id: `system-product-${index + 1}`,
+        name: index === 0 ? product.name : `Organizador ${index + 1}`,
+        category: index % 2 === 0 ? 'Oficina' : 'Adornos',
+        price_from: (index + 1) * 10
+      }));
+    },
     seedPendingRequest,
     seedSentQuote(title: string) {
       const request = seedPendingRequest(title);

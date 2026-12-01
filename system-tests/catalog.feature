@@ -24,3 +24,30 @@ Característica: Catálogo y carrito
     Y vacío el carrito
     Y recargo la página
     Entonces el carrito está vacío
+
+  Escenario: Buscar y ordenar un catálogo paginado permite recuperarse de una búsqueda vacía
+    Dado que el catálogo contiene 8 productos
+    Y que visito el catálogo público
+    Entonces veo 8 resultados, 6 tarjetas y la página 1 de 2
+    Cuando busco "  ORGANIZACION  " en el catálogo
+    Y ordeno el catálogo por "price-desc"
+    Entonces el primer producto del catálogo es "Organizador 8"
+    Cuando avanzo una página del catálogo
+    Entonces veo 8 resultados, 2 tarjetas y la página 2 de 2
+    Y el primer producto del catálogo es "Organizador 2"
+    Cuando busco "inexistente" en el catálogo
+    Entonces no hay productos que coincidan
+    Cuando restablezco los filtros
+    Entonces los filtros del catálogo están restablecidos
+    Y veo 8 resultados, 6 tarjetas y la página 1 de 2
+
+  Escenario: Las sugerencias respetan la categoría y el rango inclusivo de precios
+    Dado que el catálogo contiene 8 productos
+    Y que visito el catálogo público
+    Cuando filtro la categoría "Oficina" y precios de 30 a 70 pesos
+    Y busco "organizacion" en el catálogo
+    Entonces veo 3 resultados, 3 tarjetas y la página 1 de 1
+    Y las sugerencias del catálogo son "Organizador 3, Organizador 5, Organizador 7"
+    Cuando limpio todos los filtros del catálogo
+    Entonces los filtros del catálogo están restablecidos
+    Y veo 8 resultados, 6 tarjetas y la página 1 de 2
