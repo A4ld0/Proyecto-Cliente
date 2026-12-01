@@ -1,0 +1,133 @@
+
+> printlab@0.0.0 test:system
+> bddgen && playwright test
+
+[WebServer] (node:10432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 17 tests using 5 workers
+
+(node:43364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [chromium] › tmp\system-features\system-tests\authentication.feature.spec.js:6:3 › Autenticación de clientes › El catálogo pide iniciar sesión antes de agregar productos (1.5s)
+  ok  1 [chromium] › tmp\system-features\system-tests\access.feature.spec.js:6:3 › Acceso a rutas según sesión y rol › Un cliente no accede a los pedidos de administración (1.6s)
+  ok  3 [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:6:3 › Catálogo y carrito › El filtro de precio permite recuperar un catálogo sin resultados (1.7s)
+  ok  7 [chromium] › tmp\system-features\system-tests\access.feature.spec.js:12:3 › Acceso a rutas según sesión y rol › Una visita sin sesión no accede a solicitudes privadas (562ms)
+  ok  2 [chromium] › tmp\system-features\system-tests\requests.feature.spec.js:6:3 › Solicitudes de impresión › Un cliente convierte el carrito en una solicitud (2.5s)
+  ok  6 [chromium] › tmp\system-features\system-tests\authentication.feature.spec.js:14:3 › Autenticación de clientes › El cliente inicia y cierra sesión (1.4s)
+  ok  9 [chromium] › tmp\system-features\system-tests\access.feature.spec.js:17:3 › Acceso a rutas según sesión y rol › Un administrador vuelve a su panel al abrir una ruta de cliente (1.7s)
+  ok 11 [chromium] › tmp\system-features\system-tests\authentication.feature.spec.js:21:3 › Autenticación de clientes › El registro impide una contraseña menor al mínimo (1.4s)
+  ok  8 [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:14:3 › Catálogo y carrito › Dos productos iguales se acumulan y el carrito persiste al recargar (2.7s)
+  ok  5 [chromium] › tmp\system-features\system-tests\quotes.feature.spec.js:6:3 › Cotizaciones y pedidos › Una cotización enviada y aceptada aparece como pedido del cliente (4.5s)
+  ok 10 [chromium] › tmp\system-features\system-tests\requests.feature.spec.js:16:3 › Solicitudes de impresión › Los límites del formulario impiden guardar una solicitud incompleta (2.6s)
+  ok 13 [chromium] › tmp\system-features\system-tests\quotes.feature.spec.js:17:3 › Cotizaciones y pedidos › Rechazar una cotización no crea un pedido (1.9s)
+  ok 14 [chromium] › tmp\system-features\system-tests\requests.feature.spec.js:26:3 › Solicitudes de impresión › Un PDF se rechaza como archivo de referencia (1.4s)
+  ok 12 [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:24:3 › Catálogo y carrito › Vaciar el carrito conserva su estado vacío al recargar (2.3s)
+  ok 15 [chromium] › tmp\system-features\system-tests\quotes.feature.spec.js:26:3 › Cotizaciones y pedidos › Cancelar la confirmación conserva la cotización enviada (1.5s)
+  x  16 [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:33:3 › Catálogo y carrito › Buscar y ordenar un catálogo paginado permite recuperarse de una búsqueda vacía (30.5s)
+(node:41828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:50:3 › Catálogo y carrito › Las sugerencias respetan la categoría y el rango inclusivo de precios (30.4s)
+
+
+  1) [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:33:3 › Catálogo y carrito › Buscar y ordenar un catálogo paginado permite recuperarse de una búsqueda vacía › Cuando busco "  ORGANIZACION  " en el catálogo 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('searchbox', { name: 'Buscar productos', exact: true })
+
+
+       at ..\..\system-tests\pages\catalog.page.ts:66
+
+      64 |
+      65 |   async search(query: string) {
+    > 66 |     await this.page.getByRole('searchbox', { name: 'Buscar productos', exact: true }).fill(query);
+         |                                                                                       ^
+      67 |   }
+      68 |
+      69 |   async sort(order: string) {
+        at CatalogPage.search (<repo>\system-tests\pages\catalog.page.ts:66:87)
+        at Object.<anonymous> (<repo>\system-tests\printlab.steps.ts:71:91)
+        at <repo>\tmp\system-features\system-tests\catalog.feature.spec.js:37:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\system-results\system-tests-catalog.featu-820d2-rarse-de-una-búsqueda-vacía-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp\system-results\system-tests-catalog.featu-820d2-rarse-de-una-búsqueda-vacía-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp\system-results\system-tests-catalog.featu-820d2-rarse-de-una-búsqueda-vacía-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace tmp\system-results\system-tests-catalog.featu-820d2-rarse-de-una-búsqueda-vacía-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:50:3 › Catálogo y carrito › Las sugerencias respetan la categoría y el rango inclusivo de precios › Y busco "organizacion" en el catálogo 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('searchbox', { name: 'Buscar productos', exact: true })
+
+
+       at ..\..\system-tests\pages\catalog.page.ts:66
+
+      64 |
+      65 |   async search(query: string) {
+    > 66 |     await this.page.getByRole('searchbox', { name: 'Buscar productos', exact: true }).fill(query);
+         |                                                                                       ^
+      67 |   }
+      68 |
+      69 |   async sort(order: string) {
+        at CatalogPage.search (<repo>\system-tests\pages\catalog.page.ts:66:87)
+        at Object.<anonymous> (<repo>\system-tests\printlab.steps.ts:71:91)
+        at <repo>\tmp\system-features\system-tests\catalog.feature.spec.js:54:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\system-results\system-tests-catalog.featu-076d4--rango-inclusivo-de-precios-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp\system-results\system-tests-catalog.featu-076d4--rango-inclusivo-de-precios-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp\system-results\system-tests-catalog.featu-076d4--rango-inclusivo-de-precios-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace tmp\system-results\system-tests-catalog.featu-076d4--rango-inclusivo-de-precios-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:33:3 › Catálogo y carrito › Buscar y ordenar un catálogo paginado permite recuperarse de una búsqueda vacía 
+    [chromium] › tmp\system-features\system-tests\catalog.feature.spec.js:50:3 › Catálogo y carrito › Las sugerencias respetan la categoría y el rango inclusivo de precios 
+  15 passed (1.4m)
+

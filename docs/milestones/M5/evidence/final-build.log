@@ -1,0 +1,40 @@
+
+> printlab@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names                           |  Raw size | Estimated transfer size
+chunk-AWCWJ3RA.js   | -                               | 490.27 kB |               121.26 kB
+styles-XQMBALOM.css | styles                          |  22.36 kB |                 3.13 kB
+main-XSNWVEUP.js    | main                            |  17.66 kB |                 4.39 kB
+chunk-E3EQ4VLP.js   | -                               | 687 bytes |               687 bytes
+
+                    | Initial total                   | 530.98 kB |               129.47 kB
+
+Lazy chunk files    | Names                           |  Raw size | Estimated transfer size
+chunk-CYL7L4DW.js   | -                               |  36.72 kB |                 7.84 kB
+chunk-TUPMAW2P.js   | catalog-page-component          |  30.28 kB |                 7.21 kB
+chunk-WCVFUOWH.js   | client-requests-page-component  |  25.66 kB |                 6.54 kB
+chunk-DARQYKMX.js   | admin-requests-page-component   |  15.10 kB |                 4.31 kB
+chunk-VMHBFFN2.js   | admin-orders-page-component     |  13.98 kB |                 3.94 kB
+chunk-JDGK6DA2.js   | admin-catalog-page-component    |  13.49 kB |                 3.94 kB
+chunk-DGVXVJ2H.js   | landing-page-component          |  13.04 kB |                 3.54 kB
+chunk-YBGQDBE2.js   | client-profile-page-component   |   9.34 kB |                 3.10 kB
+chunk-MVAQ5OLS.js   | admin-users-page-component      |   8.68 kB |                 2.86 kB
+chunk-BEN6K5CP.js   | client-dashboard-page-component |   6.37 kB |                 2.11 kB
+chunk-J2AVI2TC.js   | admin-dashboard-page-component  |   6.32 kB |                 2.06 kB
+chunk-SB43GEN2.js   | register-page-component         |   6.01 kB |                 2.07 kB
+chunk-H5FIYA7V.js   | client-orders-page-component    |   5.70 kB |                 2.23 kB
+chunk-N3TGL4QS.js   | login-page-component            |   4.74 kB |                 1.83 kB
+chunk-RFLBLJZV.js   | auth-callback-page-component    |   1.41 kB |               739 bytes
+...and 2 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [7.199 seconds] - 2026-12-01T02:27:12.470Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 30.98 kB with a total of 530.98 kB.
+
+
+Output location: <repo>\dist\printlab
+
+
