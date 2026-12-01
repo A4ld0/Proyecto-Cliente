@@ -56,4 +56,23 @@ describe('Flujo de búsqueda del catálogo', () => {
     page.updateSort('original');
     expect(page.activeFilterCount()).toBe(0);
   });
+
+  const changes: [string, (page: CatalogPageComponent) => void][] = [
+    ['texto', (page) => page.updateSearch('soporte')],
+    ['orden', (page) => page.updateSort('price-asc')],
+    ['material', (page) => page.updateMaterial('PLA')],
+    ['color', (page) => page.updateColor('Negro')],
+    ['precio', (page) => page.updateMaxPrice('90')],
+    ['quitar precio', (page) => page.clearPriceFilter()]
+  ];
+
+  it.each(changes)('vuelve a la primera página al cambiar %s', async (_name, change) => {
+    const { page } = await open();
+    page.updateMaxPrice('100');
+    page.goToPage(2);
+    expect(page.resultPage().page).toBe(2);
+    change(page);
+    expect(page.currentPage()).toBe(1);
+    expect(page.resultPage().page).toBe(1);
+  });
 });
