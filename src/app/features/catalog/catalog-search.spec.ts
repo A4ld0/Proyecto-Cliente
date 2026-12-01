@@ -142,7 +142,7 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.selectedMaterial()).toBe('Todos');
     expect(page.selectedColor()).toBe('Todos');
     expect(page.isPriceFilterEnabled()).toBe(false);
-    expect(page.maxPrice()).toBe(300);
+    expect(page.maxPrice()).toBeNull();
     expect(page.currentPage()).toBe(1);
     expect(page.activeFilterCount()).toBe(0);
     expect(page.resultPage()).toMatchObject({ page: 1, pageCount: 2, total: 10 });
@@ -179,12 +179,12 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.resultPage().total).toBe(0);
     page.clearFilters();
     expect(page.selectedCategory()).toBe('Todas');
-    expect(page.minPrice()).toBe(0);
+    expect(page.minPrice()).toBeNull();
     expect(page.activeFilterCount()).toBe(0);
     expect(page.resultPage().total).toBe(10);
   });
 
-  it.each([['-10', 0], ['abc', 0], ['Infinity', 0], ['20', 20], ['200', 100]])(
+  it.each([['-10', 0], ['abc', null], ['Infinity', null], ['20', 20], ['200', 100]])(
     'limita el precio mínimo %s a %s', async (input, expected) => {
       const { page } = await open();
       page.updateMaxPrice('100');
@@ -202,8 +202,8 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.minPrice()).toBe(40);
     expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-4']);
     page.clearPriceFilter();
-    expect(page.minPrice()).toBe(0);
-    expect(page.maxPrice()).toBe(300);
+    expect(page.minPrice()).toBeNull();
+    expect(page.maxPrice()).toBeNull();
     expect(page.filteredProducts()).toHaveLength(10);
   });
 
@@ -220,7 +220,7 @@ describe('Flujo de búsqueda del catálogo', () => {
     const min = element.querySelector<HTMLInputElement>('#catalog-min-price')!;
     expect(min.labels![0].textContent).toContain('Precio mínimo');
     min.value = '100';
-    min.dispatchEvent(new Event('input'));
+    min.dispatchEvent(new Event('change'));
     fixture.detectChanges();
     expect(element.querySelectorAll('.product-card')).toHaveLength(0);
   });
@@ -247,6 +247,24 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-10', 'expensive']);
   });
 
+  it('permite quitar un límite de precio sin cambiar el otro', async () => {
+    const { page } = await open();
+    page.updateMinPrice('30');
+    page.updateMaxPrice('75.50');
+    expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-3', 'row-4', 'row-5', 'row-6', 'row-7']);
+
+    page.updateMinPrice('');
+    expect(page.minPrice()).toBeNull();
+    expect(page.maxPrice()).toBe(75.5);
+    expect(page.filteredProducts()).toHaveLength(7);
+
+    page.updateMinPrice('30');
+    page.updateMaxPrice('');
+    expect(page.minPrice()).toBe(30);
+    expect(page.maxPrice()).toBeNull();
+    expect(page.filteredProducts()).toHaveLength(8);
+  });
+
   it('permite elegir una sugerencia visible que coincide por descripción', async () => {
     const { fixture, page } = await open();
     page.updateSearch('oficina');
@@ -263,19 +281,23 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-3']);
   });
 
-  it('asocia las sugerencias nativas al buscador y acepta un nombre sugerido', async () => {
+  it('oculta la lista tras seleccionar una sugerencia y la vuelve a abrir al escribir', async () => {
     const { fixture, page } = await open();
     page.updateSearch('sop');
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
     const search = element.querySelector<HTMLInputElement>('input[type="search"]')!;
-    expect(search.getAttribute('list')).toBe('catalog-suggestions');
-    expect([...element.querySelectorAll<HTMLOptionElement>('#catalog-suggestions option')].map((option) => option.value))
+    const buttons = [...element.querySelectorAll<HTMLButtonElement>('.catalog-suggestions button')];
+    expect(buttons.map((button) => button.textContent?.trim()))
       .toEqual(['Soporte 1', 'Soporte 2', 'Soporte 3', 'Soporte 4', 'Soporte 5']);
-    search.value = 'Soporte 7';
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(search.value).toBe('Soporte 2');
+    expect(element.querySelector('.catalog-suggestions')).toBeNull();
+
+    search.value = 'sop';
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    expect(element.querySelectorAll('.product-card')).toHaveLength(1);
-    expect(element.querySelector('.product-card h2')!.textContent).toContain('Soporte 7');
+    expect(element.querySelectorAll('.catalog-suggestions button')).toHaveLength(5);
   });
 });

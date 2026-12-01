@@ -182,13 +182,13 @@ export async function mockSupabase(page: Page) {
   }
 
   return {
-    seedCatalog(count: number) {
+    seedCatalog(count: number, priceIncrement = 10) {
       catalogProducts = Array.from({ length: count }, (_, index) => ({
         ...product,
         id: `system-product-${index + 1}`,
         name: index === 0 ? product.name : `Organizador ${index + 1}`,
         category: index % 2 === 0 ? 'Oficina' : 'Adornos',
-        price_from: (index + 1) * 10
+        price_from: (index + 1) * priceIncrement
       }));
     },
     seedPendingRequest,

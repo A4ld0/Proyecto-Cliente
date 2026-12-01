@@ -147,11 +147,12 @@ export class CatalogPageComponent implements OnDestroy {
   readonly selectedColor = signal('Todos');
   readonly selectedCategory = signal('Todas');
   readonly searchQuery = signal('');
+  private readonly showSearchSuggestions = signal(true);
   readonly sortOrder = signal<CatalogOrder>('original');
   readonly currentPage = signal(1);
-  readonly maxPrice = signal(300);
-  readonly minPrice = signal(0);
-  readonly isPriceFilterEnabled = signal(false);
+  readonly maxPrice = signal<number | null>(null);
+  readonly minPrice = signal<number | null>(null);
+  readonly isPriceFilterEnabled = computed(() => this.minPrice() !== null || this.maxPrice() !== null);
   readonly cartMessage = signal('');
   readonly isCartMessageVisible = signal(false);
 
@@ -170,25 +171,30 @@ export class CatalogPageComponent implements OnDestroy {
     ...Array.from(new Set(this.products().map((product) => product.category))).sort()
   ]);
 
-  private readonly productsInFilters = computed(() =>
-    this.products().filter((product) => {
+  private readonly productsInFilters = computed(() => {
+    const minPrice = this.minPrice();
+    const maxPrice = this.maxPrice();
+
+    return this.products().filter((product) => {
       const matchesMaterial =
         this.selectedMaterial() === 'Todos' || product.materials.includes(this.selectedMaterial());
       const matchesColor =
         this.selectedColor() === 'Todos' || product.colors.includes(this.selectedColor());
       const matchesCategory = this.selectedCategory() === 'Todas' || product.category === this.selectedCategory();
-      const matchesPrice = !this.isPriceFilterEnabled() ||
-        (product.price_from >= this.minPrice() && product.price_from <= this.maxPrice());
+      const matchesPrice = (minPrice === null || product.price_from >= minPrice) &&
+        (maxPrice === null || product.price_from <= maxPrice);
 
       return matchesMaterial && matchesColor && matchesCategory && matchesPrice;
-    })
-  );
+    });
+  });
 
   readonly filteredProducts = computed(() =>
     sortCatalog(searchCatalog(this.productsInFilters(), this.searchQuery()), this.sortOrder())
   );
 
-  readonly searchSuggestions = computed(() => catalogSuggestions(this.productsInFilters(), this.searchQuery()));
+  readonly searchSuggestions = computed(() =>
+    this.showSearchSuggestions() ? catalogSuggestions(this.productsInFilters(), this.searchQuery()) : []
+  );
 
   readonly resultPage = computed(() => paginateCatalog(this.filteredProducts(), this.currentPage()));
 
@@ -245,7 +251,13 @@ export class CatalogPageComponent implements OnDestroy {
 
   updateSearch(query: string): void {
     this.searchQuery.set(query);
+    this.showSearchSuggestions.set(true);
     this.currentPage.set(1);
+  }
+
+  selectSuggestion(suggestion: string): void {
+    this.updateSearch(suggestion);
+    this.showSearchSuggestions.set(false);
   }
 
   updateSort(order: CatalogOrder): void {
@@ -268,9 +280,9 @@ export class CatalogPageComponent implements OnDestroy {
   }
 
   updateMinPrice(price: string): void {
-    const value = Number(price);
-    this.minPrice.set(Number.isFinite(value) ? Math.min(this.maxPrice(), Math.max(0, value)) : 0);
-    this.isPriceFilterEnabled.set(true);
+    const value = this.parsePrice(price);
+    const max = this.maxPrice();
+    this.minPrice.set(value === null || max === null ? value : Math.min(value, max));
     this.currentPage.set(1);
   }
 
@@ -280,26 +292,34 @@ export class CatalogPageComponent implements OnDestroy {
   }
 
   updateMaxPrice(price: string): void {
-    this.maxPrice.set(Number(price));
-    this.minPrice.update((value) => Math.min(value, this.maxPrice()));
-    this.isPriceFilterEnabled.set(true);
+    const max = this.parsePrice(price);
+    this.maxPrice.set(max);
+    const min = this.minPrice();
+    if (max !== null && min !== null && min > max) {
+      this.minPrice.set(max);
+    }
     this.currentPage.set(1);
   }
 
   clearPriceFilter(): void {
-    this.minPrice.set(0);
-    this.maxPrice.set(300);
-    this.isPriceFilterEnabled.set(false);
+    this.minPrice.set(null);
+    this.maxPrice.set(null);
     this.currentPage.set(1);
   }
 
   clearFilters(): void {
-    this.searchQuery.set('');
+    this.updateSearch('');
     this.sortOrder.set('original');
     this.selectedMaterial.set('Todos');
     this.selectedColor.set('Todos');
     this.selectedCategory.set('Todas');
     this.clearPriceFilter();
+  }
+
+  private parsePrice(price: string): number | null {
+    if (price.trim() === '') return null;
+    const value = Number(price);
+    return Number.isFinite(value) ? Math.max(0, value) : null;
   }
 
   addToCart(product: CatalogProduct): void {

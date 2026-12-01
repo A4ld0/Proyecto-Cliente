@@ -88,8 +88,18 @@ campo tiene `datalist`. Se corrigió el selector para usar la etiqueta visible.
 ![Catálogo con los controles nuevos y paginación](evidence/catalog-search.png)
 
 Este bloque no ejecuta RLS, RPC, Storage ni persistencia real. Esas verificaciones
-pertenecen a M4 y siguen pendientes en el entorno Supabase aislado. La revisión
-independiente y el CI del PR de M5 se registrarán cuando ocurran.
+pertenecen a M4 y siguen pendientes en el entorno Supabase aislado.
+
+## Correcciones de la revisión del PR
+
+La primera versión del [PR #8](https://github.com/A4ld0/Proyecto-Cliente/pull/8)
+pasó los cinco workflows de CI. El reporte anterior conserva los resultados
+de esa versión. En la revisión posterior se escribieron dos pruebas de
+regresión que fallaron con el código original. La corrección muestra
+sugerencias seleccionables aunque coincidan por otro campo y permite fijar
+el mínimo sin aplicar un máximo implícito. La aceptación de Chromium cubre la
+selección con el teclado y un producto de más de 300 MXN. La revisión
+independiente sigue pendiente.
 
 ## Reproducción
 

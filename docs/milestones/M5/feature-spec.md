@@ -17,8 +17,8 @@ No requiere modificar el backend ni altera la cotización definitiva.
 | AC-06 | Al cambiar texto, orden, material, color o precio, volver a la primera página. |
 | AC-07 | Usar controles etiquetados de búsqueda, orden y paginación; limitar los botones de avance y retroceso en sus extremos. |
 | AC-08 | Restablecer filtros borra texto y orden, reinicia página y recupera los productos. |
-| AC-09 | Filtrar por categoría y rango de precios inclusivo; mantener límites válidos y reiniciar la página al cambiar el rango o la categoría. |
-| AC-10 | Ofrecer hasta cinco nombres únicos como sugerencias para texto no vacío, respetando los filtros vigentes. |
+| AC-09 | Filtrar por categoría y límites de precio opcionales e inclusivos; dejar un límite vacío permite filtrar por el otro. Mantener límites válidos y reiniciar la página al cambiar el rango o la categoría. |
+| AC-10 | Mostrar hasta cinco nombres únicos como sugerencias para texto no vacío, respetando los filtros vigentes, y permitir seleccionarlas con teclado o puntero aunque la coincidencia provenga de otro campo. |
 
 La búsqueda es local sobre los productos activos recibidos por la aplicación.
 No se ofrece búsqueda sobre registros que el servidor no devolvió ni paginación

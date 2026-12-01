@@ -32,6 +32,9 @@ const { Given, When, Then } = createBdd(test);
 
 Given('que visito el catálogo público', async ({ ui }) => { await ui.catalog.open(); });
 Given('que el catálogo contiene {int} productos', ({ api }, count: number) => { api.seedCatalog(count); });
+Given('que el catálogo contiene {int} productos con un incremento de precio de {int} pesos', (
+  { api }, count: number, increment: number
+) => { api.seedCatalog(count, increment); });
 Given(/^(?:que )?inicio sesión como (cliente|administrador)$/, async (
   { ui }, role: keyof typeof accounts
 ) => { await ui.auth.signIn(role); });
@@ -67,8 +70,12 @@ When('cancelo la confirmación de aceptación para {string}', async ({ ui }, tit
   await ui.requests.decide(title, 'aceptar', false);
 });
 When('limito el precio máximo a {int} pesos', async ({ ui }, price: number) => { await ui.catalog.setMaxPrice(price); });
+When('establezco el precio mínimo en {int} pesos', async ({ ui }, price: number) => { await ui.catalog.setMinPrice(price); });
 When('restablezco los filtros', async ({ ui }) => { await ui.catalog.resetFilters(); });
 When('busco {string} en el catálogo', async ({ ui }, query: string) => { await ui.catalog.search(query); });
+When('selecciono la primera sugerencia {string} con el teclado', async ({ ui }, name: string) => {
+  await ui.catalog.selectFirstSuggestionWithKeyboard(name);
+});
 When('ordeno el catálogo por {string}', async ({ ui }, order: string) => { await ui.catalog.sort(order); });
 When('avanzo una página del catálogo', async ({ ui }) => { await ui.catalog.nextPage(); });
 When('filtro la categoría {string} y precios de {int} a {int} pesos', async (

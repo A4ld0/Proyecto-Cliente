@@ -32,19 +32,25 @@
       <label class="filter-field">
         <span>Buscar productos</span>
         <input
+          #catalogSearch
           type="search"
-          list="catalog-suggestions"
           autocomplete="off"
           placeholder="Nombre, descripción, categoría o etiqueta"
           [value]="searchQuery()"
-          (input)="updateSearch($any($event.target).value)"
+          (input)="updateSearch(catalogSearch.value)"
         />
-        <datalist id="catalog-suggestions">
-          @for (suggestion of searchSuggestions(); track suggestion) {
-            <option [value]="suggestion"></option>
-          }
-        </datalist>
       </label>
+      @if (searchSuggestions().length) {
+        <ul class="catalog-suggestions" aria-label="Sugerencias de búsqueda">
+          @for (suggestion of searchSuggestions(); track suggestion) {
+            <li>
+              <button type="button" (click)="selectSuggestion(suggestion); catalogSearch.focus()">
+                {{ suggestion }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
 
       <label class="filter-field">
         <span>Ordenar por</span>
@@ -88,22 +94,30 @@
 
       <label class="filter-field">
         <span>Precio mínimo</span>
-        <input id="catalog-min-price" type="number" min="0" [max]="maxPrice()"
-          [value]="minPrice()" (input)="updateMinPrice($any($event.target).value)" />
+        <input
+          #minimumPrice
+          id="catalog-min-price"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="Sin mínimo"
+          [attr.max]="maxPrice()"
+          [value]="minPrice() ?? ''"
+          (change)="updateMinPrice(minimumPrice.value); minimumPrice.value = minPrice()?.toString() ?? ''"
+        />
       </label>
 
       <label class="filter-field">
-        <span>
-          Precio maximo:
-          {{ isPriceFilterEnabled() ? '$' + maxPrice() + ' MXN' : 'Sin limite' }}
-        </span>
+        <span>Precio máximo</span>
         <input
-          type="range"
-          min="50"
-          max="300"
-          step="10"
-          [value]="maxPrice()"
-          (input)="updateMaxPrice($any($event.target).value)"
+          #maximumPrice
+          id="catalog-max-price"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="Sin máximo"
+          [value]="maxPrice() ?? ''"
+          (change)="updateMaxPrice(maximumPrice.value); maximumPrice.value = maxPrice()?.toString() ?? ''"
         />
       </label>
 
@@ -117,7 +131,15 @@
         <span>{{ selectedMaterial() }}</span>
         <span>{{ selectedColor() }}</span>
         <span>{{ selectedCategory() }}</span>
-        <span>{{ isPriceFilterEnabled() ? 'Desde $' + minPrice() + ' hasta $' + maxPrice() : 'Sin limite de precio' }}</span>
+        @if (minPrice() !== null) {
+          <span>Desde ${{ minPrice() }}</span>
+        }
+        @if (maxPrice() !== null) {
+          <span>Hasta ${{ maxPrice() }}</span>
+        }
+        @if (!isPriceFilterEnabled()) {
+          <span>Sin límite de precio</span>
+        }
       </div>
 
       <div class="cart-widget" aria-label="Carrito de cotizacion">

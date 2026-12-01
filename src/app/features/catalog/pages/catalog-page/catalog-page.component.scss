@@ -134,8 +134,7 @@
 
 .filter-field select,
 .filter-field input[type='number'],
-.filter-field input[type='search'],
-.filter-field input[type='range'] {
+.filter-field input[type='search'] {
   accent-color: #ccf301;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -149,6 +148,30 @@
 .filter-field input[type='search'] {
   min-width: 0;
   padding: 0.7rem 0.85rem;
+}
+
+.catalog-suggestions {
+  display: grid;
+  gap: 0.3rem;
+  list-style: none;
+  margin: -0.5rem 0 0;
+  padding: 0;
+}
+
+.catalog-suggestions button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  color: #ffffff;
+  min-height: 38px;
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  width: 100%;
+}
+
+.catalog-suggestions button:hover,
+.catalog-suggestions button:focus-visible {
+  border-color: #ccf301;
 }
 
 .pagination {

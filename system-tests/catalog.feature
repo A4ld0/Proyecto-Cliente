@@ -48,6 +48,21 @@ Característica: Catálogo y carrito
     Y busco "organizacion" en el catálogo
     Entonces veo 3 resultados, 3 tarjetas y la página 1 de 1
     Y las sugerencias del catálogo son "Organizador 3, Organizador 5, Organizador 7"
+    Cuando selecciono la primera sugerencia "Organizador 3" con el teclado
+    Entonces veo 1 resultados, 1 tarjetas y la página 1 de 1
+    Y el primer producto del catálogo es "Organizador 3"
     Cuando limpio todos los filtros del catálogo
     Entonces los filtros del catálogo están restablecidos
     Y veo 8 resultados, 6 tarjetas y la página 1 de 2
+
+  Escenario: Un precio mínimo sin máximo conserva los productos por encima de 300 pesos
+    Dado que el catálogo contiene 4 productos con un incremento de precio de 100 pesos
+    Y que visito el catálogo público
+    Cuando establezco el precio mínimo en 350 pesos
+    Entonces veo 1 resultados, 1 tarjetas y la página 1 de 1
+    Y el primer producto del catálogo es "Organizador 4"
+    Cuando limito el precio máximo a 400 pesos
+    Entonces veo 1 resultados, 1 tarjetas y la página 1 de 1
+    Cuando limpio todos los filtros del catálogo
+    Entonces los filtros del catálogo están restablecidos
+    Y veo 4 resultados, 4 tarjetas y la página 1 de 1

@@ -32,9 +32,15 @@ export class CatalogPage {
   }
 
   async setMaxPrice(price: number) {
-    const slider = this.page.getByRole('slider', { name: /Precio maximo/ });
-    await slider.press('Home');
-    for (let value = 50; value < price; value += 10) await slider.press('ArrowRight');
+    const maximum = this.page.getByRole('spinbutton', { name: 'Precio máximo', exact: true });
+    await maximum.fill(String(price));
+    await maximum.press('Tab');
+  }
+
+  async setMinPrice(price: number) {
+    const minimum = this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true });
+    await minimum.fill(String(price));
+    await minimum.press('Tab');
   }
 
   async expectNoProducts() {
@@ -76,7 +82,7 @@ export class CatalogPage {
 
   async filterCategoryAndPrice(category: string, min: number, max: number) {
     await this.page.getByRole('combobox', { name: 'Categoría', exact: true }).selectOption(category);
-    await this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true }).fill(String(min));
+    await this.setMinPrice(min);
     await this.setMaxPrice(max);
   }
 
@@ -98,18 +104,33 @@ export class CatalogPage {
   }
 
   async expectSuggestions(names: string[]) {
-    await expect(this.page.locator('#catalog-suggestions option')).toHaveCount(names.length);
-    const values = await this.page.locator('#catalog-suggestions option').evaluateAll(
-      (options) => options.map((option) => (option as HTMLOptionElement).value)
-    );
-    expect(values).toEqual(names);
+    const list = this.page.getByRole('list', { name: 'Sugerencias de búsqueda' });
+    const buttons = list.getByRole('button');
+    await expect(list).toBeVisible();
+    await expect(buttons).toHaveText(names);
+    for (const name of names) {
+      await expect(list.getByRole('button', { name, exact: true })).toBeVisible();
+    }
+  }
+
+  async selectFirstSuggestionWithKeyboard(name: string) {
+    const search = this.page.getByRole('searchbox', { name: 'Buscar productos' });
+    const list = this.page.getByRole('list', { name: 'Sugerencias de búsqueda' });
+    const suggestion = list.getByRole('button', { name, exact: true });
+    await search.press('Tab');
+    await expect(suggestion).toBeFocused();
+    await suggestion.press('Enter');
+    await expect(search).toHaveValue(name);
+    await expect(search).toBeFocused();
+    await expect(list).toBeHidden();
   }
 
   async expectDefaultFilters() {
     await expect(this.page.getByLabel('Buscar productos', { exact: true })).toHaveValue('');
     await expect(this.page.getByRole('combobox', { name: 'Ordenar por', exact: true })).toHaveValue('original');
     await expect(this.page.getByRole('combobox', { name: 'Categoría', exact: true })).toHaveValue('Todas');
-    await expect(this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true })).toHaveValue('0');
+    await expect(this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true })).toHaveValue('');
+    await expect(this.page.getByRole('spinbutton', { name: 'Precio máximo', exact: true })).toHaveValue('');
     await expect(this.page.getByRole('button', { name: 'Limpiar', exact: true })).toHaveCount(0);
   }
 }
