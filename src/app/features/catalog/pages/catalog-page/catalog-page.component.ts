@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService, CartService, CatalogService } from '../../../../core/services';
 import { CatalogProduct } from '../../../../interfaces';
+import { CatalogOrder, paginateCatalog, searchCatalog, sortCatalog } from '../../catalog-query.util';
 
 interface CatalogMaterial {
   name: string;
@@ -144,6 +145,9 @@ export class CatalogPageComponent implements OnDestroy {
 
   readonly selectedMaterial = signal('Todos');
   readonly selectedColor = signal('Todos');
+  readonly searchQuery = signal('');
+  readonly sortOrder = signal<CatalogOrder>('original');
+  readonly currentPage = signal(1);
   readonly maxPrice = signal(300);
   readonly isPriceFilterEnabled = signal(false);
   readonly cartMessage = signal('');
@@ -159,8 +163,8 @@ export class CatalogPageComponent implements OnDestroy {
     ...Array.from(new Set(this.products().flatMap((product) => product.colors))).sort()
   ]);
 
-  readonly filteredProducts = computed(() =>
-    this.products().filter((product) => {
+  readonly filteredProducts = computed(() => {
+    const products = this.products().filter((product) => {
       const matchesMaterial =
         this.selectedMaterial() === 'Todos' || product.materials.includes(this.selectedMaterial());
       const matchesColor =
@@ -168,8 +172,11 @@ export class CatalogPageComponent implements OnDestroy {
       const matchesPrice = !this.isPriceFilterEnabled() || product.price_from <= this.maxPrice();
 
       return matchesMaterial && matchesColor && matchesPrice;
-    })
-  );
+    });
+    return sortCatalog(searchCatalog(products, this.searchQuery()), this.sortOrder());
+  });
+
+  readonly resultPage = computed(() => paginateCatalog(this.filteredProducts(), this.currentPage()));
 
   readonly activeFilterCount = computed(() => {
     let count = 0;
@@ -183,6 +190,14 @@ export class CatalogPageComponent implements OnDestroy {
     }
 
     if (this.isPriceFilterEnabled()) {
+      count += 1;
+    }
+
+    if (this.searchQuery().trim()) {
+      count += 1;
+    }
+
+    if (this.sortOrder() !== 'original') {
       count += 1;
     }
 
@@ -208,6 +223,22 @@ export class CatalogPageComponent implements OnDestroy {
     } finally {
       this.isLoadingProducts.set(false);
     }
+  }
+
+  updateSearch(query: string): void {
+    this.searchQuery.set(query);
+  }
+
+  updateSort(order: CatalogOrder): void {
+    this.sortOrder.set(order);
+  }
+
+  goToPage(page: number): void {
+    this.currentPage.set(this.resultPageFor(page));
+  }
+
+  private resultPageFor(page: number): number {
+    return paginateCatalog(this.filteredProducts(), page).page;
   }
 
   updateMaterial(material: string): void {
