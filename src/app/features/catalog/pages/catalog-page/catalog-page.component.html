@@ -33,10 +33,17 @@
         <span>Buscar productos</span>
         <input
           type="search"
+          list="catalog-suggestions"
+          autocomplete="off"
           placeholder="Nombre, descripción, categoría o etiqueta"
           [value]="searchQuery()"
           (input)="updateSearch($any($event.target).value)"
         />
+        <datalist id="catalog-suggestions">
+          @for (suggestion of searchSuggestions(); track suggestion) {
+            <option [value]="suggestion"></option>
+          }
+        </datalist>
       </label>
 
       <label class="filter-field">

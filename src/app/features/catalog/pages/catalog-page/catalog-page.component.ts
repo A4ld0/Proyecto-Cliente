@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService, CartService, CatalogService } from '../../../../core/services';
 import { CatalogProduct } from '../../../../interfaces';
-import { CatalogOrder, paginateCatalog, searchCatalog, sortCatalog } from '../../catalog-query.util';
+import { CatalogOrder, catalogSuggestions, paginateCatalog, searchCatalog, sortCatalog } from '../../catalog-query.util';
 
 interface CatalogMaterial {
   name: string;
@@ -187,6 +187,8 @@ export class CatalogPageComponent implements OnDestroy {
   readonly filteredProducts = computed(() =>
     sortCatalog(searchCatalog(this.productsInFilters(), this.searchQuery()), this.sortOrder())
   );
+
+  readonly searchSuggestions = computed(() => catalogSuggestions(this.productsInFilters(), this.searchQuery()));
 
   readonly resultPage = computed(() => paginateCatalog(this.filteredProducts(), this.currentPage()));
 
