@@ -1,0 +1,107 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-search.spec.ts
+
+> Building...
+√ Building...
+Application bundle generation failed. [7.146 seconds] - 2026-12-01T02:09:14.999Z
+
+X [ERROR] TS2339: Property 'resultPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:29:16:
+      29 │     expect(page.resultPage()).toMatchObject({ page: 1, pageCount: ...
+         ╵                 ~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'resultPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:30:16:
+      30 │     expect(page.resultPage().items.map((row) => row.id)).toEqual([...
+         ╵                 ~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'row' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:30:40:
+      30 │ ...(page.resultPage().items.map((row) => row.id)).toEqual(['row-1'...
+         ╵                                  ~~~
+
+
+X [ERROR] TS2339: Property 'updateSearch' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:36:9:
+      36 │     page.updateSearch('  SOPORTE   util  ');
+         ╵          ~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'updateSort' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:37:9:
+      37 │     page.updateSort('price-desc');
+         ╵          ~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'resultPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:43:16:
+      43 │     expect(page.resultPage()).toMatchObject({ page: 1, pageCount: ...
+         ╵                 ~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'goToPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:44:9:
+      44 │     page.goToPage(2);
+         ╵          ~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'resultPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:45:16:
+      45 │     expect(page.resultPage().items.map((row) => row.id)).toEqual([...
+         ╵                 ~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'row' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:45:40:
+      45 │ ...(page.resultPage().items.map((row) => row.id)).toEqual(['row-1']);
+         ╵                                  ~~~
+
+
+X [ERROR] TS2339: Property 'updateSearch' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:51:9:
+      51 │     page.updateSearch('inexistente');
+         ╵          ~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'goToPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:52:9:
+      52 │     page.goToPage(99);
+         ╵          ~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'resultPage' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:53:16:
+      53 │     expect(page.resultPage()).toEqual({ items: [], page: 1, pageCo...
+         ╵                 ~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'updateSearch' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:55:9:
+      55 │     page.updateSearch('   ');
+         ╵          ~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'updateSort' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:56:9:
+      56 │     page.updateSort('original');
+         ╵          ~~~~~~~~~~
+
+
+
