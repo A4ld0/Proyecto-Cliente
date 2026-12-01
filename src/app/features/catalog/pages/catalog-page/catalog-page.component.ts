@@ -227,10 +227,12 @@ export class CatalogPageComponent implements OnDestroy {
 
   updateSearch(query: string): void {
     this.searchQuery.set(query);
+    this.currentPage.set(1);
   }
 
   updateSort(order: CatalogOrder): void {
     this.sortOrder.set(order);
+    this.currentPage.set(1);
   }
 
   goToPage(page: number): void {
@@ -243,20 +245,24 @@ export class CatalogPageComponent implements OnDestroy {
 
   updateMaterial(material: string): void {
     this.selectedMaterial.set(material);
+    this.currentPage.set(1);
   }
 
   updateColor(color: string): void {
     this.selectedColor.set(color);
+    this.currentPage.set(1);
   }
 
   updateMaxPrice(price: string): void {
     this.maxPrice.set(Number(price));
     this.isPriceFilterEnabled.set(true);
+    this.currentPage.set(1);
   }
 
   clearPriceFilter(): void {
     this.maxPrice.set(300);
     this.isPriceFilterEnabled.set(false);
+    this.currentPage.set(1);
   }
 
   clearFilters(): void {
