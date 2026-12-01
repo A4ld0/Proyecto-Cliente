@@ -145,10 +145,12 @@ export class CatalogPageComponent implements OnDestroy {
 
   readonly selectedMaterial = signal('Todos');
   readonly selectedColor = signal('Todos');
+  readonly selectedCategory = signal('Todas');
   readonly searchQuery = signal('');
   readonly sortOrder = signal<CatalogOrder>('original');
   readonly currentPage = signal(1);
   readonly maxPrice = signal(300);
+  readonly minPrice = signal(0);
   readonly isPriceFilterEnabled = signal(false);
   readonly cartMessage = signal('');
   readonly isCartMessageVisible = signal(false);
@@ -163,18 +165,28 @@ export class CatalogPageComponent implements OnDestroy {
     ...Array.from(new Set(this.products().flatMap((product) => product.colors))).sort()
   ]);
 
-  readonly filteredProducts = computed(() => {
-    const products = this.products().filter((product) => {
+  readonly categoryOptions = computed(() => [
+    'Todas',
+    ...Array.from(new Set(this.products().map((product) => product.category))).sort()
+  ]);
+
+  private readonly productsInFilters = computed(() =>
+    this.products().filter((product) => {
       const matchesMaterial =
         this.selectedMaterial() === 'Todos' || product.materials.includes(this.selectedMaterial());
       const matchesColor =
         this.selectedColor() === 'Todos' || product.colors.includes(this.selectedColor());
-      const matchesPrice = !this.isPriceFilterEnabled() || product.price_from <= this.maxPrice();
+      const matchesCategory = this.selectedCategory() === 'Todas' || product.category === this.selectedCategory();
+      const matchesPrice = !this.isPriceFilterEnabled() ||
+        (product.price_from >= this.minPrice() && product.price_from <= this.maxPrice());
 
-      return matchesMaterial && matchesColor && matchesPrice;
-    });
-    return sortCatalog(searchCatalog(products, this.searchQuery()), this.sortOrder());
-  });
+      return matchesMaterial && matchesColor && matchesCategory && matchesPrice;
+    })
+  );
+
+  readonly filteredProducts = computed(() =>
+    sortCatalog(searchCatalog(this.productsInFilters(), this.searchQuery()), this.sortOrder())
+  );
 
   readonly resultPage = computed(() => paginateCatalog(this.filteredProducts(), this.currentPage()));
 
@@ -186,6 +198,10 @@ export class CatalogPageComponent implements OnDestroy {
     }
 
     if (this.selectedColor() !== 'Todos') {
+      count += 1;
+    }
+
+    if (this.selectedCategory() !== 'Todas') {
       count += 1;
     }
 
@@ -244,6 +260,18 @@ export class CatalogPageComponent implements OnDestroy {
     this.currentPage.set(1);
   }
 
+  updateCategory(category: string): void {
+    this.selectedCategory.set(category);
+    this.currentPage.set(1);
+  }
+
+  updateMinPrice(price: string): void {
+    const value = Number(price);
+    this.minPrice.set(Number.isFinite(value) ? Math.min(this.maxPrice(), Math.max(0, value)) : 0);
+    this.isPriceFilterEnabled.set(true);
+    this.currentPage.set(1);
+  }
+
   updateColor(color: string): void {
     this.selectedColor.set(color);
     this.currentPage.set(1);
@@ -251,11 +279,13 @@ export class CatalogPageComponent implements OnDestroy {
 
   updateMaxPrice(price: string): void {
     this.maxPrice.set(Number(price));
+    this.minPrice.update((value) => Math.min(value, this.maxPrice()));
     this.isPriceFilterEnabled.set(true);
     this.currentPage.set(1);
   }
 
   clearPriceFilter(): void {
+    this.minPrice.set(0);
     this.maxPrice.set(300);
     this.isPriceFilterEnabled.set(false);
     this.currentPage.set(1);
@@ -266,6 +296,7 @@ export class CatalogPageComponent implements OnDestroy {
     this.sortOrder.set('original');
     this.selectedMaterial.set('Todos');
     this.selectedColor.set('Todos');
+    this.selectedCategory.set('Todas');
     this.clearPriceFilter();
   }
 

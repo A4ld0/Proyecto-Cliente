@@ -62,12 +62,27 @@
       </label>
 
       <label class="filter-field">
+        <span>Categoría</span>
+        <select id="catalog-category" [value]="selectedCategory()" (change)="updateCategory($any($event.target).value)">
+          @for (category of categoryOptions(); track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="filter-field">
         <span>Color</span>
         <select [value]="selectedColor()" (change)="updateColor($any($event.target).value)">
           @for (color of colorOptions(); track color) {
             <option [value]="color">{{ color }}</option>
           }
         </select>
+      </label>
+
+      <label class="filter-field">
+        <span>Precio mínimo</span>
+        <input id="catalog-min-price" type="number" min="0" [max]="maxPrice()"
+          [value]="minPrice()" (input)="updateMinPrice($any($event.target).value)" />
       </label>
 
       <label class="filter-field">
@@ -94,7 +109,8 @@
       <div class="selected-filters">
         <span>{{ selectedMaterial() }}</span>
         <span>{{ selectedColor() }}</span>
-        <span>{{ isPriceFilterEnabled() ? 'Hasta $' + maxPrice() : 'Sin limite de precio' }}</span>
+        <span>{{ selectedCategory() }}</span>
+        <span>{{ isPriceFilterEnabled() ? 'Desde $' + minPrice() + ' hasta $' + maxPrice() : 'Sin limite de precio' }}</span>
       </div>
 
       <div class="cart-widget" aria-label="Carrito de cotizacion">

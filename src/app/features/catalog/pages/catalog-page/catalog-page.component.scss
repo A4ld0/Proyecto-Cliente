@@ -133,6 +133,7 @@
 }
 
 .filter-field select,
+.filter-field input[type='number'],
 .filter-field input[type='search'],
 .filter-field input[type='range'] {
   accent-color: #ccf301;
@@ -144,6 +145,7 @@
 }
 
 .filter-field select,
+.filter-field input[type='number'],
 .filter-field input[type='search'] {
   min-width: 0;
   padding: 0.7rem 0.85rem;
