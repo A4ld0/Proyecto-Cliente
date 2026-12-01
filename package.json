@@ -15,7 +15,9 @@
     "test:system:check": "tsc -p tsconfig.system.json",
     "db:start": "supabase start --exclude studio,postgres-meta,imgproxy,edge-runtime,logflare,vector,supavisor",
     "db:stop": "supabase stop",
-    "db:status": "supabase status"
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "test:integration": "node --test --test-reporter=tap tests/integration/supabase.test.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.2",

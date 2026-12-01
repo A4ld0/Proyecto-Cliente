@@ -12,7 +12,7 @@
     "port": 54322,
     "shadow_port": 54320,
     "major_version": 17,
-    "seed": { "enabled": false }
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
   },
   "auth": {
     "enabled": true,

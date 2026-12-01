@@ -15,15 +15,14 @@ En PowerShell, si los argumentos después de `--` no llegan a Angular, usar `npm
 
 ## Comandos
 
-La preparación de [Supabase local](../supabase/README.md) usa `npm run db:start`,
-`npm run db:status` y `npm run db:stop`. El arranque se comprobó, pero las pruebas
-reales de reglas de negocio esperan las migraciones que compartirá el equipo.
-Los comandos de la siguiente tabla pueden ejecutarse sin esa instancia.
+La batería `npm run test:integration` usa [Supabase local](../supabase/README.md).
+El resto de los comandos puede ejecutarse sin levantar esa instancia.
 
 | Comando | Qué verifica | Resultado |
 | --- | --- | --- |
 | `npm run lint` | TypeScript y plantillas con ESLint y Angular ESLint. | Salida de consola; falla ante infracciones. |
 | `npm run test:ci` | Pruebas unitarias e integraciones del frontend, una vez. | Resultado de Vitest. |
+| `npm run test:integration` | Auth, API, PostgreSQL, permisos, RPC y Storage con datos ficticios en Docker. | TAP en consola. [Reporte M4](milestones/M4/integration-report.md). |
 | `npm run test:system:check` | TypeScript de Page Objects, steps, fixtures y configuración BDD. | Falla ante errores de tipos. |
 | `npm run test:coverage-guard` | Contrato del comparador: disminuciones, mínimo exacto, precisión e informes inválidos. | Pruebas de Node.js independientes de Angular. |
 | `npm run test:coverage` | Suite completa y cobertura de `src/app/**/*.ts`, excluyendo tests. | HTML, JSON y LCOV en `coverage/printlab/`. |
@@ -48,8 +47,9 @@ con retención de 14 días; deben descargarse para la entrega antes de que expir
 - `client-requests-page.component.integration.spec.ts`: solicitudes, carrito, adjuntos y decisiones de cotizaciones entre componentes y servicios reales del frontend, con HTTP simulado.
 - `system-tests/`: interacción con la interfaz Angular en un navegador real; `support/supabase.ts` simula las respuestas de Supabase.
 
-Estas integraciones verifican el frontend. La verificación de PostgreSQL, políticas de acceso,
-Storage y funciones RPC requiere la instancia local de pruebas prevista en el [plan](implementacion.md).
+- `tests/integration/supabase.test.mjs`: integra Auth, PostgREST, PostgreSQL y Storage con la
+  instancia local. El [workflow de integración](../.github/workflows/supabase-integration.yml)
+  levanta el entorno, aplica migraciones y adjunta el reporte TAP.
 
 ## Cobertura y regresiones
 
