@@ -238,6 +238,31 @@ describe('Flujo de búsqueda del catálogo', () => {
     expect(page.searchSuggestions()).toEqual([]);
   });
 
+  it('mantiene los productos de más de 300 pesos al aplicar solo el mínimo', async () => {
+    const { page } = await open();
+    page.products.set([...products, { ...product, id: 'expensive', price_from: 350 }]);
+
+    page.updateMinPrice('100');
+
+    expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-10', 'expensive']);
+  });
+
+  it('permite elegir una sugerencia visible que coincide por descripción', async () => {
+    const { fixture, page } = await open();
+    page.updateSearch('oficina');
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const suggestion = [...element.querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent?.trim() === 'Soporte 3');
+    expect(suggestion).toBeDefined();
+
+    suggestion!.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector<HTMLInputElement>('input[type="search"]')!.value).toBe('Soporte 3');
+    expect(page.filteredProducts().map((row) => row.id)).toEqual(['row-3']);
+  });
+
   it('asocia las sugerencias nativas al buscador y acepta un nombre sugerido', async () => {
     const { fixture, page } = await open();
     page.updateSearch('sop');
