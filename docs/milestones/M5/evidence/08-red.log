@@ -1,0 +1,70 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-search.spec.ts
+
+> Building...
+√ Building...
+Initial chunk files                         | Names                                    |  Raw size
+spec-app-features-catalog-catalog-search.js | spec-app-features-catalog-catalog-search | 108.87 kB | 
+styles.css                                  | styles                                   |  14.11 kB | 
+chunk-RSTWSNOR.js                           | -                                        |   4.75 kB | 
+init-testbed.js                             | init-testbed                             |   1.21 kB | 
+vitest-mock-patch.js                        | vitest-mock-patch                        | 704 bytes | 
+
+                                            | Initial total                            | 129.66 kB
+
+Application bundle generation complete. [8.405 seconds] - 2026-12-01T02:13:57.641Z
+
+
+ RUN  v4.1.0 <repo>
+
+ ❯ |printlab| src/app/features/catalog/catalog-search.spec.ts (13 tests | 2 failed) 816ms
+     × restablece búsqueda, orden, página y todos los filtros 41ms
+     × recupera los productos y limpia los controles desde el estado vacío 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > restablece búsqueda, orden, página y todos los filtros
+AssertionError: expected 'soporte' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ soporte
+
+ ❯ src/app/features/catalog/catalog-search.spec.ts:139:32
+    137|     expect(page.resultPage().page).toBe(2);
+    138|     page.clearFilters();
+    139|     expect(page.searchQuery()).toBe('');
+       |                                ^
+    140|     expect(page.sortOrder()).toBe('original');
+    141|     expect(page.selectedMaterial()).toBe('Todos');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > recupera los productos y limpia los controles desde el estado vacío
+AssertionError: expected  to have a length of 6 but got +0
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ src/app/features/catalog/catalog-search.spec.ts:159:55
+    157|     element.querySelector<HTMLButtonElement>('.empty-catalog button')!…
+    158|     fixture.detectChanges();
+    159|     expect(element.querySelectorAll('.product-card')).toHaveLength(6);
+       |                                                       ^
+    160|     expect(element.querySelector<HTMLInputElement>('input[type="search…
+    161|     expect(element.querySelector<HTMLSelectElement>('#catalog-order')!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  20:13:58
+   Duration  3.66s (transform 258ms, setup 618ms, import 283ms, tests 816ms, environment 1.73s)
+
+

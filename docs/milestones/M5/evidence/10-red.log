@@ -1,0 +1,51 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/*.spec.ts
+
+> Building...
+√ Building...
+Application bundle generation failed. [7.377 seconds] - 2026-12-01T02:19:07.059Z
+
+X [ERROR] TS2305: Module '"./catalog-query.util"' has no exported member 'catalogSuggestions'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-query.spec.ts:3:9:
+      3 │ import { catalogSuggestions, paginateCatalog, searchCatalog, sortCa...
+        ╵          ~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'searchSuggestions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:230:16:
+      230 │     expect(page.searchSuggestions()).toEqual([]);
+          ╵                 ~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'searchSuggestions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:232:16:
+      232 │     expect(page.searchSuggestions()).toEqual(['Soporte 1', 'Sopor...
+          ╵                 ~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'searchSuggestions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:234:16:
+      234 │     expect(page.searchSuggestions()).toEqual(['Soporte 9']);
+          ╵                 ~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'searchSuggestions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:236:16:
+      236 │     expect(page.searchSuggestions()).toEqual([]);
+          ╵                 ~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'searchSuggestions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:238:16:
+      238 │     expect(page.searchSuggestions()).toEqual([]);
+          ╵                 ~~~~~~~~~~~~~~~~~
+
+
+

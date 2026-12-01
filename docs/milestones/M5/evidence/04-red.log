@@ -1,0 +1,23 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-query.spec.ts
+
+> Building...
+√ Building...
+Application bundle generation failed. [7.238 seconds] - 2026-12-01T02:07:38.909Z
+
+X [ERROR] TS2305: Module '"./catalog-query.util"' has no exported member 'paginateCatalog'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-query.spec.ts:3:9:
+      3 │ import { paginateCatalog, searchCatalog, sortCatalog } from './cata...
+        ╵          ~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS7006: Parameter 'row' implicitly has an 'any' type. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-query.spec.ts:73:29:
+      73 │     expect(result.items.map((row) => row.id)).toEqual(ids);
+         ╵                              ~~~
+
+
+

@@ -31,6 +31,10 @@ export const test = base.extend<{ api: Awaited<ReturnType<typeof mockSupabase>>;
 const { Given, When, Then } = createBdd(test);
 
 Given('que visito el catálogo público', async ({ ui }) => { await ui.catalog.open(); });
+Given('que el catálogo contiene {int} productos', ({ api }, count: number) => { api.seedCatalog(count); });
+Given('que el catálogo contiene {int} productos con un incremento de precio de {int} pesos', (
+  { api }, count: number, increment: number
+) => { api.seedCatalog(count, increment); });
 Given(/^(?:que )?inicio sesión como (cliente|administrador)$/, async (
   { ui }, role: keyof typeof accounts
 ) => { await ui.auth.signIn(role); });
@@ -66,7 +70,18 @@ When('cancelo la confirmación de aceptación para {string}', async ({ ui }, tit
   await ui.requests.decide(title, 'aceptar', false);
 });
 When('limito el precio máximo a {int} pesos', async ({ ui }, price: number) => { await ui.catalog.setMaxPrice(price); });
+When('establezco el precio mínimo en {int} pesos', async ({ ui }, price: number) => { await ui.catalog.setMinPrice(price); });
 When('restablezco los filtros', async ({ ui }) => { await ui.catalog.resetFilters(); });
+When('busco {string} en el catálogo', async ({ ui }, query: string) => { await ui.catalog.search(query); });
+When('selecciono la primera sugerencia {string} con el teclado', async ({ ui }, name: string) => {
+  await ui.catalog.selectFirstSuggestionWithKeyboard(name);
+});
+When('ordeno el catálogo por {string}', async ({ ui }, order: string) => { await ui.catalog.sort(order); });
+When('avanzo una página del catálogo', async ({ ui }) => { await ui.catalog.nextPage(); });
+When('filtro la categoría {string} y precios de {int} a {int} pesos', async (
+  { ui }, category: string, min: number, max: number
+) => { await ui.catalog.filterCategoryAndPrice(category, min, max); });
+When('limpio todos los filtros del catálogo', async ({ ui }) => { await ui.catalog.clearFilters(); });
 When('recargo la página', async ({ page }) => { await page.reload(); });
 When('vacío el carrito', async ({ ui }) => { await ui.catalog.clearCart(); });
 When('escribo el título {string} y la descripción {string}', async (
@@ -93,6 +108,14 @@ Then('veo el pedido {string} con estado {string} y cotización {string}', async 
   { ui }, title: string, orderStatus: string, quoteStatus: string
 ) => { await ui.orders.expectOrder(title, orderStatus, quoteStatus); });
 Then('no hay productos que coincidan', async ({ ui }) => { await ui.catalog.expectNoProducts(); });
+Then('veo {int} resultados, {int} tarjetas y la página {int} de {int}', async (
+  { ui }, total: number, visible: number, current: number, pages: number
+) => { await ui.catalog.expectResults(total, visible, current, pages); });
+Then('el primer producto del catálogo es {string}', async ({ ui }, name: string) => { await ui.catalog.expectFirst(name); });
+Then('las sugerencias del catálogo son {string}', async ({ ui }, names: string) => {
+  await ui.catalog.expectSuggestions(names.split(', '));
+});
+Then('los filtros del catálogo están restablecidos', async ({ ui }) => { await ui.catalog.expectDefaultFilters(); });
 Then('vuelve a mostrarse {string}', async ({ ui }, name: string) => { await expect(ui.catalog.product(name)).toBeVisible(); });
 Then('el carrito tiene {int} unidades de {string} y {string} con total {int} pesos', async (
   { ui }, quantity: number, material: string, color: string, total: number

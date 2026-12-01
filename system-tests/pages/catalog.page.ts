@@ -32,9 +32,15 @@ export class CatalogPage {
   }
 
   async setMaxPrice(price: number) {
-    const slider = this.page.getByRole('slider', { name: /Precio maximo/ });
-    await slider.press('Home');
-    for (let value = 50; value < price; value += 10) await slider.press('ArrowRight');
+    const maximum = this.page.getByRole('spinbutton', { name: 'Precio máximo', exact: true });
+    await maximum.fill(String(price));
+    await maximum.press('Tab');
+  }
+
+  async setMinPrice(price: number) {
+    const minimum = this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true });
+    await minimum.fill(String(price));
+    await minimum.press('Tab');
   }
 
   async expectNoProducts() {
@@ -60,5 +66,71 @@ export class CatalogPage {
   async expectEmptyCart() {
     await expect(this.cart.locator('.cart-badge')).toHaveText('0');
     await expect(this.cart.getByText('Tu carrito esta vacio. Agrega productos para solicitar una cotizacion.', { exact: true })).toBeVisible();
+  }
+
+  async search(query: string) {
+    await this.page.getByLabel('Buscar productos', { exact: true }).fill(query);
+  }
+
+  async sort(order: string) {
+    await this.page.getByRole('combobox', { name: 'Ordenar por', exact: true }).selectOption(order);
+  }
+
+  async nextPage() {
+    await this.page.getByRole('button', { name: 'Página siguiente', exact: true }).click();
+  }
+
+  async filterCategoryAndPrice(category: string, min: number, max: number) {
+    await this.page.getByRole('combobox', { name: 'Categoría', exact: true }).selectOption(category);
+    await this.setMinPrice(min);
+    await this.setMaxPrice(max);
+  }
+
+  async clearFilters() {
+    await this.page.getByRole('button', { name: 'Limpiar', exact: true }).click();
+  }
+
+  async expectResults(total: number, visible: number, current: number, pages: number) {
+    await expect(this.page.locator('.results-bar p')).toHaveText(`${total} resultados disponibles`);
+    await expect(this.page.locator('.product-card')).toHaveCount(visible);
+    const nav = this.page.getByRole('navigation', { name: 'Paginación del catálogo', exact: true });
+    await expect(nav).toContainText(`Página ${current} de ${pages}`);
+    await expect(nav.getByRole('button', { name: 'Página anterior', exact: true })).toHaveJSProperty('disabled', current === 1);
+    await expect(nav.getByRole('button', { name: 'Página siguiente', exact: true })).toHaveJSProperty('disabled', current === pages);
+  }
+
+  async expectFirst(name: string) {
+    await expect(this.page.locator('.product-card h2').first()).toHaveText(name);
+  }
+
+  async expectSuggestions(names: string[]) {
+    const list = this.page.getByRole('list', { name: 'Sugerencias de búsqueda' });
+    const buttons = list.getByRole('button');
+    await expect(list).toBeVisible();
+    await expect(buttons).toHaveText(names);
+    for (const name of names) {
+      await expect(list.getByRole('button', { name, exact: true })).toBeVisible();
+    }
+  }
+
+  async selectFirstSuggestionWithKeyboard(name: string) {
+    const search = this.page.getByRole('searchbox', { name: 'Buscar productos' });
+    const list = this.page.getByRole('list', { name: 'Sugerencias de búsqueda' });
+    const suggestion = list.getByRole('button', { name, exact: true });
+    await search.press('Tab');
+    await expect(suggestion).toBeFocused();
+    await suggestion.press('Enter');
+    await expect(search).toHaveValue(name);
+    await expect(search).toBeFocused();
+    await expect(list).toBeHidden();
+  }
+
+  async expectDefaultFilters() {
+    await expect(this.page.getByLabel('Buscar productos', { exact: true })).toHaveValue('');
+    await expect(this.page.getByRole('combobox', { name: 'Ordenar por', exact: true })).toHaveValue('original');
+    await expect(this.page.getByRole('combobox', { name: 'Categoría', exact: true })).toHaveValue('Todas');
+    await expect(this.page.getByRole('spinbutton', { name: 'Precio mínimo', exact: true })).toHaveValue('');
+    await expect(this.page.getByRole('spinbutton', { name: 'Precio máximo', exact: true })).toHaveValue('');
+    await expect(this.page.getByRole('button', { name: 'Limpiar', exact: true })).toHaveCount(0);
   }
 }

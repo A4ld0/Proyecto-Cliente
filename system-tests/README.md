@@ -7,7 +7,7 @@ del proyecto ni demuestra políticas RLS o transacciones reales.
 | Feature | Escenarios | Comportamiento |
 | --- | --- | --- |
 | [authentication](authentication.feature) | 3 | Redirección a acceso, credenciales inválidas, cierre de sesión y límite de contraseña. |
-| [catalog](catalog.feature) | 3 | Filtros, acumulación, total, persistencia local y vaciado. |
+| [catalog](catalog.feature) | 5 | Filtros, acumulación, total, persistencia local, vaciado, búsqueda paginada y sugerencias por categoría/precio. |
 | [requests](requests.feature) | 3 | Carrito a solicitud, límites del formulario y rechazo de formato de archivo. |
 | [access](access.feature) | 3 | Rutas privadas sin sesión y rutas correspondientes a cada rol. |
 | [quotes](quotes.feature) | 3 | Cotización, aceptación/pedido, rechazo y cancelación del diálogo. |
@@ -17,6 +17,9 @@ catálogo/carrito, solicitudes de cliente, cotización administrativa y pedidos.
 Los [steps](printlab.steps.ts) traducen Gherkin a esas operaciones y el
 [backend simulado](support/supabase.ts) controla los datos de cada escenario.
 La integración real se verifica aparte cuando estén disponibles las migraciones.
+
+Total: **17 escenarios**. Los 15 de M6 se conservan y M5 añade dos recorridos
+del catálogo. [Proceso TDD y validación de M5](../docs/milestones/M5/tdd-process.md).
 
 ```bash
 npm ci

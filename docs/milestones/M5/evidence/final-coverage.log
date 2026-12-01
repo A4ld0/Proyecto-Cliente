@@ -1,0 +1,97 @@
+
+> printlab@0.0.0 test:coverage
+> ng test --watch=false --coverage --coverage-include=src/app/**/*.ts --coverage-exclude=**/*.spec.ts --coverage-reporters=json-summary --coverage-reporters=text-summary --coverage-reporters=html --coverage-reporters=lcovonly
+
+> Building...
+√ Building...
+Initial chunk files                                                                               | Names                                                                                          |  Raw size
+chunk-U6W2MADU.js                                                                                 | -                                                                                              |  76.38 kB | 
+chunk-TMOHFVI2.js                                                                                 | -                                                                                              |  70.42 kB | 
+chunk-S3PYPDC4.js                                                                                 | -                                                                                              |  44.45 kB | 
+chunk-WH6CB7VU.js                                                                                 | -                                                                                              |  44.19 kB | 
+chunk-B6FVKPIB.js                                                                                 | -                                                                                              |  38.93 kB | 
+chunk-3ODC6AYU.js                                                                                 | -                                                                                              |  36.45 kB | 
+chunk-NGTBK46U.js                                                                                 | -                                                                                              |  32.12 kB | 
+chunk-HZQUJMIH.js                                                                                 | -                                                                                              |  26.28 kB | 
+chunk-IBGLQLKU.js                                                                                 | -                                                                                              |  24.75 kB | 
+spec-app-features-client-pages-client-requests-page-client-requests-page.component.integration.js | spec-app-features-client-pages-client-requests-page-client-requests-page.component.integration |  20.32 kB | 
+chunk-AVSVWIBM.js                                                                                 | -                                                                                              |  19.79 kB | 
+chunk-T3CKJJAA.js                                                                                 | -                                                                                              |  19.45 kB | 
+chunk-3A52MFEN.js                                                                                 | -                                                                                              |  17.68 kB | 
+chunk-EQYA537T.js                                                                                 | -                                                                                              |  17.30 kB | 
+styles.css                                                                                        | styles                                                                                         |  14.11 kB | 
+chunk-EHBOFBPN.js                                                                                 | -                                                                                              |  13.22 kB | 
+spec-app-core-services-supabase.integration.js                                                    | spec-app-core-services-supabase.integration                                                    |  12.49 kB | 
+spec-app-features-client-client-account.js                                                        | spec-app-features-client-client-account                                                        |  12.47 kB | 
+spec-app-features-admin-admin-operations.js                                                       | spec-app-features-admin-admin-operations                                                       |  12.25 kB | 
+spec-app-features-catalog-catalog-search.js                                                       | spec-app-features-catalog-catalog-search                                                       |  11.56 kB | 
+spec-app-core-services-auth.service.js                                                            | spec-app-core-services-auth.service                                                            |  10.50 kB | 
+chunk-OWNVILUT.js                                                                                 | -                                                                                              |   9.60 kB | 
+chunk-YKXAFLC7.js                                                                                 | -                                                                                              |   8.26 kB | 
+spec-app-features-admin-admin-management.js                                                       | spec-app-features-admin-admin-management                                                       |   8.20 kB | 
+spec-app-auth.integration.js                                                                      | spec-app-auth.integration                                                                      |   7.86 kB | 
+spec-app-features-catalog-catalog-navigation.js                                                   | spec-app-features-catalog-catalog-navigation                                                   |   7.32 kB | 
+chunk-QYRTZL2S.js                                                                                 | -                                                                                              |   7.05 kB | 
+spec-app-features-auth-auth-pages.js                                                              | spec-app-features-auth-auth-pages                                                              |   6.33 kB | 
+spec-app-navigation.js                                                                            | spec-app-navigation                                                                            |   5.94 kB | 
+chunk-RSTWSNOR.js                                                                                 | -                                                                                              |   4.75 kB | 
+spec-app-features-catalog-catalog-query.js                                                        | spec-app-features-catalog-catalog-query                                                        |   4.67 kB | 
+chunk-MIMLMYDF.js                                                                                 | -                                                                                              |   4.54 kB | 
+spec-app-features-admin-admin-dashboard.js                                                        | spec-app-features-admin-admin-dashboard                                                        |   4.21 kB | 
+spec-app-features-auth-registration-data.js                                                       | spec-app-features-auth-registration-data                                                       |   3.72 kB | 
+chunk-OL4ZHDOA.js                                                                                 | -                                                                                              |   3.14 kB | 
+chunk-ZFU4N7BS.js                                                                                 | -                                                                                              |   2.88 kB | 
+chunk-7QNKXM62.js                                                                                 | -                                                                                              |   2.84 kB | 
+spec-app-core-guards-role.guard.js                                                                | spec-app-core-guards-role.guard                                                                |   2.79 kB | 
+spec-app-core-services-cart.service.js                                                            | spec-app-core-services-cart.service                                                            |   2.33 kB | 
+spec-app-core-utils-form-errors.util.js                                                           | spec-app-core-utils-form-errors.util                                                           |   2.00 kB | 
+chunk-XWANZNQL.js                                                                                 | -                                                                                              |   1.88 kB | 
+init-testbed.js                                                                                   | init-testbed                                                                                   |   1.21 kB | 
+chunk-LCCTCHG6.js                                                                                 | -                                                                                              |   1.20 kB | 
+spec-app-core-utils-api-error.util.js                                                             | spec-app-core-utils-api-error.util                                                             |   1.14 kB | 
+spec-app-app.js                                                                                   | spec-app-app                                                                                   | 907 bytes | 
+chunk-C5INU533.js                                                                                 | -                                                                                              | 830 bytes | 
+chunk-MGDAXAJO.js                                                                                 | -                                                                                              | 768 bytes | 
+vitest-mock-patch.js                                                                              | vitest-mock-patch                                                                              | 704 bytes | 
+chunk-SPYVMZKV.js                                                                                 | -                                                                                              | 548 bytes | 
+chunk-2OQL2CPQ.js                                                                                 | -                                                                                              |  43 bytes | 
+
+                                                                                                  | Initial total                                                                                  | 682.77 kB
+
+Lazy chunk files                                                                                  | Names                                                                                          |  Raw size
+chunk-DB6HWNTE.js                                                                                 | client-requests-page-component                                                                 | 424 bytes | 
+chunk-S674YIJH.js                                                                                 | admin-requests-page-component                                                                  | 422 bytes | 
+chunk-Z6XNTKLJ.js                                                                                 | admin-orders-page-component                                                                    | 418 bytes | 
+chunk-FAX2T6QL.js                                                                                 | admin-users-page-component                                                                     | 416 bytes | 
+chunk-KERHBZXC.js                                                                                 | client-dashboard-page-component                                                                | 396 bytes | 
+chunk-UOXOEQKB.js                                                                                 | admin-dashboard-page-component                                                                 | 394 bytes | 
+chunk-N2KUB2TC.js                                                                                 | client-profile-page-component                                                                  | 392 bytes | 
+chunk-MDUUQPBK.js                                                                                 | client-orders-page-component                                                                   | 390 bytes | 
+chunk-GGO6Q2FC.js                                                                                 | register-page-component                                                                        | 382 bytes | 
+chunk-GQSDA4EC.js                                                                                 | login-page-component                                                                           | 376 bytes | 
+chunk-72CBJLXL.js                                                                                 | admin-catalog-page-component                                                                   | 360 bytes | 
+chunk-4FQXD37B.js                                                                                 | auth-callback-page-component                                                                   | 360 bytes | 
+chunk-B5CQKNND.js                                                                                 | catalog-page-component                                                                         | 350 bytes | 
+chunk-Y77ZQ3MC.js                                                                                 | landing-page-component                                                                         | 320 bytes | 
+
+Application bundle generation complete. [10.584 seconds] - 2026-12-01T02:21:59.174Z
+
+
+ RUN  v4.1.0 <repo>
+      Coverage enabled with v8
+
+
+ Test Files  19 passed (19)
+      Tests  201 passed (201)
+   Start at  20:22:01
+   Duration  30.98s (transform 10.04s, setup 132.59s, import 37.63s, tests 28.01s, environment 287.69s)
+
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 99.29% ( 1838/1851 )
+Branches     : 96.36% ( 1060/1100 )
+Functions    : 100% ( 499/499 )
+Lines        : 99.2% ( 1622/1635 )
+================================================================================
+

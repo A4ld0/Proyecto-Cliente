@@ -1,0 +1,104 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-search.spec.ts
+
+> Building...
+√ Building...
+Application bundle generation failed. [8.266 seconds] - 2026-12-01T02:17:10.528Z
+
+X [ERROR] TS2339: Property 'categoryOptions' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:168:16:
+      168 │     expect(page.categoryOptions()).toEqual(['Todas', 'Especiales'...
+          ╵                 ~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'updateCategory' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:170:9:
+      170 │     page.updateCategory('Hogar');
+          ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2551: Property 'updateMinPrice' does not exist on type 'CatalogPageComponent'. Did you mean 'updateMaxPrice'? [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:176:9:
+      176 │     page.updateMinPrice('30');
+          ╵          ~~~~~~~~~~~~~~
+
+  'updateMaxPrice' is declared here.
+
+    src/app/features/catalog/pages/catalog-page/catalog-page.component.ts:252:2:
+      252 │   updateMaxPrice(price: string): void {
+          ╵   ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'updateCategory' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:178:9:
+      178 │     page.updateCategory('Especiales');
+          ╵          ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'selectedCategory' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:181:16:
+      181 │     expect(page.selectedCategory()).toBe('Todas');
+          ╵                 ~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'minPrice' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:182:16:
+      182 │     expect(page.minPrice()).toBe(0);
+          ╵                 ~~~~~~~~
+
+
+X [ERROR] TS2551: Property 'updateMinPrice' does not exist on type 'CatalogPageComponent'. Did you mean 'updateMaxPrice'? [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:192:11:
+      192 │       page.updateMinPrice(input as string);
+          ╵            ~~~~~~~~~~~~~~
+
+  'updateMaxPrice' is declared here.
+
+    src/app/features/catalog/pages/catalog-page/catalog-page.component.ts:252:2:
+      252 │   updateMaxPrice(price: string): void {
+          ╵   ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'minPrice' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:193:18:
+      193 │       expect(page.minPrice()).toBe(expected);
+          ╵                   ~~~~~~~~
+
+
+X [ERROR] TS2551: Property 'updateMinPrice' does not exist on type 'CatalogPageComponent'. Did you mean 'updateMaxPrice'? [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:200:9:
+      200 │     page.updateMinPrice('80');
+          ╵          ~~~~~~~~~~~~~~
+
+  'updateMaxPrice' is declared here.
+
+    src/app/features/catalog/pages/catalog-page/catalog-page.component.ts:252:2:
+      252 │   updateMaxPrice(price: string): void {
+          ╵   ~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'minPrice' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:202:16:
+      202 │     expect(page.minPrice()).toBe(40);
+          ╵                 ~~~~~~~~
+
+
+X [ERROR] TS2339: Property 'minPrice' does not exist on type 'CatalogPageComponent'. [plugin angular-compiler]
+
+    src/app/features/catalog/catalog-search.spec.ts:205:16:
+      205 │     expect(page.minPrice()).toBe(0);
+          ╵                 ~~~~~~~~
+
+
+

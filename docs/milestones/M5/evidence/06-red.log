@@ -1,0 +1,61 @@
+
+> printlab@0.0.0 test:ci
+> ng test --watch=false --include src/app/features/catalog/catalog-search.spec.ts
+
+> Building...
+√ Building...
+Initial chunk files                         | Names                                    |  Raw size
+spec-app-features-catalog-catalog-search.js | spec-app-features-catalog-catalog-search |  98.44 kB | 
+styles.css                                  | styles                                   |  14.11 kB | 
+chunk-RSTWSNOR.js                           | -                                        |   4.75 kB | 
+init-testbed.js                             | init-testbed                             |   1.21 kB | 
+vitest-mock-patch.js                        | vitest-mock-patch                        | 704 bytes | 
+
+                                            | Initial total                            | 119.22 kB
+
+Application bundle generation complete. [7.481 seconds] - 2026-12-01T02:10:31.198Z
+
+
+ RUN  v4.1.0 <repo>
+
+ ❯ |printlab| src/app/features/catalog/catalog-search.spec.ts (9 tests | 6 failed) 917ms
+     × vuelve a la primera página al cambiar texto 54ms
+     × vuelve a la primera página al cambiar orden 78ms
+     × vuelve a la primera página al cambiar material 34ms
+     × vuelve a la primera página al cambiar color 58ms
+     × vuelve a la primera página al cambiar precio 35ms
+     × vuelve a la primera página al cambiar quitar precio 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar texto
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar orden
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar material
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar color
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar precio
+ FAIL  |printlab| src/app/features/catalog/catalog-search.spec.ts > Flujo de búsqueda del catálogo > vuelve a la primera página al cambiar quitar precio
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/app/features/catalog/catalog-search.spec.ts:75:32
+     73|     expect(page.resultPage().page).toBe(2);
+     74|     change(page);
+     75|     expect(page.currentPage()).toBe(1);
+       |                                ^
+     76|     expect(page.resultPage().page).toBe(1);
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  20:10:32
+   Duration  4.46s (transform 343ms, setup 542ms, import 574ms, tests 917ms, environment 2.23s)
+
+
