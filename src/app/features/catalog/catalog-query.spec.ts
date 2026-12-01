@@ -1,6 +1,6 @@
 import { product } from '../../../testing/fixtures';
 import { CatalogProduct } from '../../interfaces';
-import { paginateCatalog, searchCatalog, sortCatalog } from './catalog-query.util';
+import { catalogSuggestions, paginateCatalog, searchCatalog, sortCatalog } from './catalog-query.util';
 
 const products: CatalogProduct[] = [
   { ...product, id: 'sensor', name: 'Soporte de sensor', description: 'Pieza de oficina', category: 'Diseño', tags: ['Regalo útil'], price_from: 120 },
@@ -82,5 +82,21 @@ describe('Páginas del catálogo', () => {
     const source = Object.freeze(rows.slice(0, 6));
     expect(paginateCatalog(source, 2)).toEqual({ items: source, page: 1, pageCount: 1, total: 6 });
     expect(source).toHaveLength(6);
+  });
+});
+
+describe('Sugerencias de catálogo', () => {
+  it.each([
+    ['', []], ['   ', []], ['diseno', ['Soporte de sensor']],
+    ['UTIL', ['Soporte de sensor']], ['organizador', ['Organizador']], ['ausente', []]
+  ])('sugiere nombres al buscar %s', (query, names) => {
+    expect(catalogSuggestions(products, query as string)).toEqual(names);
+  });
+
+  it('limita a cinco nombres y elimina duplicados con distintas tildes o mayúsculas', () => {
+    const rows = Array.from({ length: 8 }, (_, index) => ({ ...product, name: `Modelo ${index + 1}` }));
+    const source = Object.freeze([rows[0], { ...rows[0], name: 'MÓDELO 1' }, ...rows.slice(1)]);
+    expect(catalogSuggestions(source, 'modelo')).toEqual(['Modelo 1', 'Modelo 2', 'Modelo 3', 'Modelo 4', 'Modelo 5']);
+    expect(source).toHaveLength(9);
   });
 });

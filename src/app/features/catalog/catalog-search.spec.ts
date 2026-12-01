@@ -224,4 +224,33 @@ describe('Flujo de búsqueda del catálogo', () => {
     fixture.detectChanges();
     expect(element.querySelectorAll('.product-card')).toHaveLength(0);
   });
+
+  it('sugiere únicamente productos que cumplen los filtros vigentes', async () => {
+    const { page } = await open();
+    expect(page.searchSuggestions()).toEqual([]);
+    page.updateSearch('soporte');
+    expect(page.searchSuggestions()).toEqual(['Soporte 1', 'Soporte 2', 'Soporte 3', 'Soporte 4', 'Soporte 5']);
+    page.updateCategory('Especiales');
+    expect(page.searchSuggestions()).toEqual(['Soporte 9']);
+    page.updateMinPrice('100');
+    expect(page.searchSuggestions()).toEqual([]);
+    page.clearFilters();
+    expect(page.searchSuggestions()).toEqual([]);
+  });
+
+  it('asocia las sugerencias nativas al buscador y acepta un nombre sugerido', async () => {
+    const { fixture, page } = await open();
+    page.updateSearch('sop');
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const search = element.querySelector<HTMLInputElement>('input[type="search"]')!;
+    expect(search.getAttribute('list')).toBe('catalog-suggestions');
+    expect([...element.querySelectorAll<HTMLOptionElement>('#catalog-suggestions option')].map((option) => option.value))
+      .toEqual(['Soporte 1', 'Soporte 2', 'Soporte 3', 'Soporte 4', 'Soporte 5']);
+    search.value = 'Soporte 7';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(element.querySelectorAll('.product-card')).toHaveLength(1);
+    expect(element.querySelector('.product-card h2')!.textContent).toContain('Soporte 7');
+  });
 });
