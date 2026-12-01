@@ -133,6 +133,7 @@
 }
 
 .filter-field select,
+.filter-field input[type='search'],
 .filter-field input[type='range'] {
   accent-color: #ccf301;
   background: rgba(255, 255, 255, 0.08);
@@ -142,8 +143,34 @@
   min-height: 44px;
 }
 
-.filter-field select {
+.filter-field select,
+.filter-field input[type='search'] {
+  min-width: 0;
   padding: 0.7rem 0.85rem;
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  background: rgba(204, 243, 1, 0.12);
+  border: 1px solid rgba(204, 243, 1, 0.28);
+  border-radius: 8px;
+  color: #eaff67;
+  font-weight: 800;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+}
+
+.pagination button:disabled {
+  cursor: default;
+  opacity: 0.45;
 }
 
 .filter-field option {

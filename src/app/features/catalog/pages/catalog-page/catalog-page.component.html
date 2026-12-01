@@ -30,6 +30,26 @@
       </div>
 
       <label class="filter-field">
+        <span>Buscar productos</span>
+        <input
+          type="search"
+          placeholder="Nombre, descripción, categoría o etiqueta"
+          [value]="searchQuery()"
+          (input)="updateSearch($any($event.target).value)"
+        />
+      </label>
+
+      <label class="filter-field">
+        <span>Ordenar por</span>
+        <select id="catalog-order" [value]="sortOrder()" (change)="updateSort($any($event.target).value)">
+          <option value="original">Orden original</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="name">Nombre</option>
+        </select>
+      </label>
+
+      <label class="filter-field">
         <span>Material</span>
         <select
           [value]="selectedMaterial()"
@@ -123,7 +143,7 @@
 
     <div class="catalog-results">
       <div class="results-bar">
-        <p>{{ filteredProducts().length }} resultados disponibles</p>
+        <p aria-live="polite">{{ resultPage().total }} resultados disponibles</p>
         <button type="button" class="cart-shortcut" (click)="quoteCart()">
           Carrito ({{ cartItemCount() }})
         </button>
@@ -137,7 +157,7 @@
 
       @if (filteredProducts().length > 0) {
         <div class="products-grid">
-          @for (product of filteredProducts(); track product.name) {
+          @for (product of resultPage().items; track product.id) {
             <article class="product-card">
               <div class="product-media">
                 <img [src]="product.image_url" [alt]="product.name" />
@@ -176,10 +196,21 @@
             </article>
           }
         </div>
+        <nav class="pagination" aria-label="Paginación del catálogo">
+          <button type="button" aria-label="Página anterior"
+            [disabled]="resultPage().page === 1" (click)="goToPage(resultPage().page - 1)">
+            Anterior
+          </button>
+          <span aria-live="polite">Página {{ resultPage().page }} de {{ resultPage().pageCount }}</span>
+          <button type="button" aria-label="Página siguiente"
+            [disabled]="resultPage().page === resultPage().pageCount" (click)="goToPage(resultPage().page + 1)">
+            Siguiente
+          </button>
+        </nav>
       } @else {
         <div class="empty-catalog">
           <h2>No hay productos con esos filtros</h2>
-          <p>Prueba con otro material, color o sube el precio maximo.</p>
+          <p>Prueba con otro texto, material, color o sube el precio maximo.</p>
           <button type="button" (click)="clearFilters()">Restablecer filtros</button>
         </div>
       }
